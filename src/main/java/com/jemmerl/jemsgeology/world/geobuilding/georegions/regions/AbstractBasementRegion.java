@@ -23,6 +23,8 @@ public abstract class AbstractBasementRegion {
 
     // metamorphism grade enum? could be used to select faecies, unless region instances are just made for each
 
+    // Fills the deform array column at (x,z) and returns the deform start height (often is the same as the deformation)
+    //  --> Notable outlier being batholiths, which are... squishy in their deformation.
     public abstract int buildDeformColumn(int x, int z, short[] deformArrayColumn);
 
     public abstract UnbakedGeo getUnbakedGeo(int x, int y, int z);

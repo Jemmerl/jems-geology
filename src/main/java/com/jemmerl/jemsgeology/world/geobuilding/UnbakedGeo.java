@@ -10,8 +10,8 @@ public class UnbakedGeo {
     private GeoType geoType = GeoType.EMPTY;
     private OreType oreType = OreType.NONE;
     private OreGrade oreGrade = OreGrade.NONE;
-    private Metamorphism.Temp metaTemp = Metamorphism.Temp.T000C;
-    private Metamorphism.Pressure metaPressure = Metamorphism.Pressure.P000MPA;
+    private int metaTemp = 0;
+    private int metaPressure = 0;
     private Metamorphism.MetaSomatism metaSomatism = Metamorphism.MetaSomatism.NONE;
     private boolean pegmatite = false;
 
@@ -34,8 +34,8 @@ public class UnbakedGeo {
     public void setGeoType(GeoType geologyType) { this.geoType = geologyType; }
     public void setOreType(OreType oreType) { this.oreType = oreType; }
     public void setGrade(OreGrade oreGrade) { this.oreGrade = oreGrade; }
-    public void setMetaTemp(Metamorphism.Temp metaTemp) { this.metaTemp = metaTemp; }
-    public void setMetaPressure(Metamorphism.Pressure metaPressure) { this.metaPressure = metaPressure; }
+    public void setMetaTemp(int metaTemp) { this.metaTemp = metaTemp; }
+    public void setMetaPressure(int metaPressure) { this.metaPressure = metaPressure; }
     public void setMetaSomatism(Metamorphism.MetaSomatism metaSomatism) { this.metaSomatism = metaSomatism; }
     public void setPegmatite(boolean pegmatite) { this.pegmatite = pegmatite; }
     //public void setProtolithGeoType(GeoType protolithGeoType) { this.protolithGeoType = protolithGeoType; }
@@ -44,8 +44,8 @@ public class UnbakedGeo {
     public GeoType getGeoType() { return geoType; }
     public OreType getOreType() { return oreType; }
     public OreGrade getGrade() { return oreGrade; }
-    public Metamorphism.Temp getMetaTemp() { return metaTemp; }
-    public Metamorphism.Pressure getMetaPressure() { return metaPressure; }
+    public int getMetaTemp() { return metaTemp; }
+    public int getMetaPressure() { return metaPressure; }
     public Metamorphism.MetaSomatism getMetaSomatism() { return metaSomatism; }
     public boolean getPegmatite() { return pegmatite; }
     //public GeoType getProtolithGeoType() { return protolithGeoType; }
@@ -60,8 +60,8 @@ public class UnbakedGeo {
 
     public boolean merge(UnbakedGeo merging) {
         this.geoType = merging.geoType;
-        this.metaTemp = merging.metaTemp; // TODO check which is "greater", then keep that one.
-        this.metaPressure = merging.metaPressure; // TODO samsies
+        this.metaTemp = Math.max(metaTemp, merging.metaTemp);
+        this.metaPressure = Math.max(metaPressure, merging.metaPressure);
         this.metaSomatism = merging.metaSomatism; // TODO idk what to do here
         return this.halfBake();
     }
@@ -74,8 +74,8 @@ public class UnbakedGeo {
 
         // Process here
 
-        metaTemp = Metamorphism.Temp.T000C;
-        metaPressure = Metamorphism.Pressure.P000MPA;
+        metaTemp = 0;
+        metaPressure = 0;
         metaSomatism = Metamorphism.MetaSomatism.NONE;
         return true;
     }

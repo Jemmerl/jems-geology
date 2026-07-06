@@ -2,15 +2,19 @@
   "parent": "block/thin_block",
   "textures": {
     "particle": "jemsgeo:block/desert_varnish",
-    "desert_varnish": "jemsgeo:block/desert_varnish"
+    "texture": "jemsgeo:block/desert_varnish"
   },
   "elements": [
     {
-      "from": [ 0, 0, 0.1 ],
+      "from": [ 0, 0, 0 ],
       "to": [ 16, 16, 0.1 ],
       "faces": {
-        "north": { "uv": [ 16, 0, 0, 16 ], "texture": "#desert_varnish" },
-        "south": { "uv": [ 0, 0, 16, 16 ], "texture": "#desert_varnish" }
+        "north": {"uv": [0, 0, 16, 16], "texture": "#texture", "cullface": "north"},
+        "east": {"uv": [1.9, 0, 2, 16], "texture": "#texture", "cullface": "east"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#texture"},
+        "west": {"uv": [0, 0, 0.1, 16], "texture": "#texture", "cullface": "west"},
+        "up": {"uv": [0, 0, 16, 0.1], "texture": "#texture", "cullface": "up"},
+        "down": {"uv": [0, 1.9, 16, 2], "texture": "#texture", "cullface": "down"}
       }
     }
   ]

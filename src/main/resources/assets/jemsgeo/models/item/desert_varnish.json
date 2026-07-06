@@ -1,3 +1,6 @@
 {
-  "parent": "jemsgeo:block/desert_varnish"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "jemsgeo:block/desert_varnish"
+  }
 }

@@ -30,14 +30,15 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
 
-public class BaseCoatingBlock extends Block {
+public abstract class BaseCoatingBlock extends Block {
+    private static final Map<Direction, BooleanProperty> FACING_PROPERTIES = SixWayBlock.FACING_TO_PROPERTY_MAP;
+
     private static final VoxelShape UP_SHAPE = Block.makeCuboidShape(0.0D, 15.0D, 0.0D, 16.0D, 16.0D, 16.0D);
     private static final VoxelShape DOWN_SHAPE = Block.makeCuboidShape(0.0D, 0.0D, 0.0D, 16.0D, 1.0D, 16.0D);
     private static final VoxelShape WEST_SHAPE = Block.makeCuboidShape(0.0D, 0.0D, 0.0D, 1.0D, 16.0D, 16.0D);
     private static final VoxelShape EAST_SHAPE = Block.makeCuboidShape(15.0D, 0.0D, 0.0D, 16.0D, 16.0D, 16.0D);
     private static final VoxelShape NORTH_SHAPE = Block.makeCuboidShape(0.0D, 0.0D, 0.0D, 16.0D, 16.0D, 1.0D);
     private static final VoxelShape SOUTH_SHAPE = Block.makeCuboidShape(0.0D, 0.0D, 15.0D, 16.0D, 16.0D, 16.0D);
-    private static final Map<Direction, BooleanProperty> FACING_PROPERTIES = SixWayBlock.FACING_TO_PROPERTY_MAP;
     private static final Map<Direction, VoxelShape> SHAPES_FOR_DIRECTIONS = Util.make(Maps.newEnumMap(Direction.class), (shapes) -> {
         shapes.put(Direction.NORTH, NORTH_SHAPE);
         shapes.put(Direction.EAST, EAST_SHAPE);

@@ -31,10 +31,14 @@ public class BatholithBasementRegion extends AbstractBasementRegion {
 
     public BatholithBasementRegion(int seed) {
         super(seed);
+        Random random = new Random(seed + 816622703);
         this.baseRock = new RefWeightedProbPicker<>(buildMap(), GeoType.EMPTY)
-                .pickRandom(new Random(seed + 816622703));
+                .pickRandom(random);
         this.age = 100;
-        this.scalingPerc = .5f;
+        this.scalingPerc = 1f - (0.55f + random.nextFloat() * (0.85f - 0.55f));
+
+        float metaBound = (scalingPerc - 0.1f); // todo need multiple bounds for each metamorophism range
+
         // TODO random pick, age is all the same. Will be configurable with json built later,
         // but now and this use-case, should be older than the first ign intrusive step
     }
@@ -50,6 +54,20 @@ public class BatholithBasementRegion extends AbstractBasementRegion {
         //if out bound but within contact, contact meta but empty,
         // else empty;
 
+        //                float noise = Math.max(-getBasementRegionDistAVG(x, z, 10), 0f);
+        //                noise *= noise;
+        //
+        //                float bathBound = 1f - (0.6f);
+        //                float metaBound = (bathBound - 0.1f);
+        //                int color = UtilMethods.remapColor(true, noise).getRGB();
+        //
+        //                if (noise > bathBound) {
+        //                    color = Color.RED.getRGB();
+        //                } else if (noise > metaBound) {
+        //                    color = Color.PINK.getRGB();
+        //                }
+
+        //todo implement same system as prebious batholtihs
 
         return new UnbakedGeo(baseRock);
     }

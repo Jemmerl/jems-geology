@@ -64,42 +64,44 @@ public class OrogenicBasementRegion extends AbstractBasementRegion {
 
     @Override
     public UnbakedGeo getUnbakedGeo(int x, int y, int z) {
-        double ux = x*Math.cos(aAngle)*Math.cos(bAngle);
-        double uz = z*Math.sin(aAngle)*Math.cos(bAngle);
-        double uy = y*Math.sin(bAngle);
+        return new UnbakedGeo();
 
-        int W = (int)Math.round(ux+uz+uy);
-
-
-        if (((W / 10)) % 2 == 0) {
-            return new UnbakedGeo(GeoType.BASALT);
-        } else {
-            return new UnbakedGeo(GeoType.ANDESITE);
-        }
-
-//        int age = strataInstNoise.getStrataIdentifier(x, y, z).second;
+//        double ux = x*Math.cos(aAngle)*Math.cos(bAngle);
+//        double uz = z*Math.sin(aAngle)*Math.cos(bAngle);
+//        double uy = y*Math.sin(bAngle);
 //
-//        float perc = (5000-age) / 2500f;
+//        int W = (int)Math.round(ux+uz+uy);
 //
-//        if (random.nextFloat() > perc) {
+//
+//        if (((W / 10)) % 2 == 0) {
 //            return new UnbakedGeo(GeoType.BASALT);
 //        } else {
 //            return new UnbakedGeo(GeoType.ANDESITE);
 //        }
-
-//        int TEMP = ((int)Math.ceil(((5000-age)/2000f) * GeoType.ALL_STONE_GEOTYPES.size()));
-//        int TEMP = (age/140f) * GeoType.ALL_STONE_GEOTYPES.size();
-
-//        if (TEMP <= 0) {
-//            System.out.println(seed + ", " + y + ", " + age + ", " + TEMP);
-//            TEMP = 0;
-//        }
 //
-//        if (((x % 16) == 0) && ((z % 16) == 0) ) {
-//            System.out.println(seed + ", " + y + ", " + age + ", " + TEMP);
-//        }
-
-//        return new UnbakedGeo(GeoType.values()[TEMP]);
+////        int age = strataInstNoise.getStrataIdentifier(x, y, z).second;
+////
+////        float perc = (5000-age) / 2500f;
+////
+////        if (random.nextFloat() > perc) {
+////            return new UnbakedGeo(GeoType.BASALT);
+////        } else {
+////            return new UnbakedGeo(GeoType.ANDESITE);
+////        }
+//
+////        int TEMP = ((int)Math.ceil(((5000-age)/2000f) * GeoType.ALL_STONE_GEOTYPES.size()));
+////        int TEMP = (age/140f) * GeoType.ALL_STONE_GEOTYPES.size();
+//
+////        if (TEMP <= 0) {
+////            System.out.println(seed + ", " + y + ", " + age + ", " + TEMP);
+////            TEMP = 0;
+////        }
+////
+////        if (((x % 16) == 0) && ((z % 16) == 0) ) {
+////            System.out.println(seed + ", " + y + ", " + age + ", " + TEMP);
+////        }
+//
+////        return new UnbakedGeo(GeoType.values()[TEMP]);
     }
 }
 

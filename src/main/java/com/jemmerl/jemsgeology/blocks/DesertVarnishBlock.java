@@ -1,16 +1,22 @@
 package com.jemmerl.jemsgeology.blocks;
 
+import com.google.common.collect.Maps;
 import com.jemmerl.jemsgeology.init.ModBlocks;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.fluid.Fluids;
 import net.minecraft.item.BlockItemUseContext;
 import net.minecraft.util.Direction;
+import net.minecraft.util.Util;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.shapes.VoxelShape;
 import net.minecraft.world.IWorld;
 
-public class DesertVarnishBlock extends BaseCoatingBlock {
+import java.util.Map;
 
+// Takes thousands of years to form, so only really hangs around on weathering-resistant rocks!
+public class DesertVarnishBlock extends BaseCoatingBlock {
     public DesertVarnishBlock(Properties properties) {
         super(properties);
         this.setDefaultState(withAllDirections(this.getStateContainer()));
