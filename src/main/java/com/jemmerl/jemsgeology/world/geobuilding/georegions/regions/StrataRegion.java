@@ -1,10 +1,11 @@
 package com.jemmerl.jemsgeology.world.geobuilding.georegions.regions;
 
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
+import com.jemmerl.jemsgeology.init.geology.ModGeoTypes;
+import com.jemmerl.jemsgeology.geology.geotypes.GeoEnum;
+import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
 import com.jemmerl.jemsgeology.world.geobuilding.UnbakedGeo;
 import com.jemmerl.jemsgeology.world.geobuilding.georegions.noise.InstStrataNoise;
 
-import java.awt.*;
 import java.util.Random;
 
 public class StrataRegion {
@@ -39,14 +40,14 @@ public class StrataRegion {
 
     // TODO obviously.
     public UnbakedGeo getUnbakedGeo(int W) {
-        GeoType geoType = GeoType.BASALT;
+        IGeoType geoType = GeoEnum.BASALT;
         int ww = (Math.abs(W) / 15) % 3;
         if (ww == 0) {
-            geoType = GeoType.ANORTHOSITE;
+            geoType = ModGeoTypes.ANORTHOSITE;
         } else if (ww == 1) {
-            geoType = GeoType.GRAY_RHYOLITE;
+            geoType = GeoEnum.GRAY_RHYOLITE;
         } else if (ww == 2) {
-            geoType = GeoType.MARBLE;
+            geoType = ModGeoTypes.MARBLE;
         }
 
         return new UnbakedGeo(geoType);

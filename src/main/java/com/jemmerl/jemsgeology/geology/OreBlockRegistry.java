@@ -1,8 +1,8 @@
-package com.jemmerl.jemsgeology.init.geology;
+package com.jemmerl.jemsgeology.geology;
 
-import com.jemmerl.jemsgeology.init.geology.ores.OreGrade;
-import com.jemmerl.jemsgeology.init.geology.ores.OreType;
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
+import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
+import com.jemmerl.jemsgeology.geology.ores.OreGrade;
+import com.jemmerl.jemsgeology.geology.ores.OreType;
 import com.jemmerl.jemsgeology.init.ModBlocks;
 import net.minecraft.block.Block;
 import net.minecraftforge.fml.RegistryObject;
@@ -17,7 +17,7 @@ public class OreBlockRegistry {
     private final RegistryObject<Block> normalOreBlock;
 //    private final RegistryObject<Block> richOreBlock;
 
-    public OreBlockRegistry(GeoType geoType, OreType oreType) {
+    public OreBlockRegistry(IGeoType geoType, OreType oreType) {
         hasPoorOre = oreType.hasPoorOre();
         poorOreBlock = hasPoorOre ? registerOreBlock(geoType, oreType, OreGrade.POOR) : null;
         normalOreBlock = registerOreBlock(geoType, oreType, OreGrade.NORMAL);
@@ -40,7 +40,7 @@ public class OreBlockRegistry {
         return gradedOreBlocks;
     }
 
-    private RegistryObject<Block> registerOreBlock(GeoType geoType, OreType oreType, OreGrade oreGrade) {
+    private RegistryObject<Block> registerOreBlock(IGeoType geoType, OreType oreType, OreGrade oreGrade) {
         return geoType.getGeoGroup().isRegolith() ?
                 ModBlocks.registerRegolithOreBlock(geoType, oreType, oreGrade) :
                 ModBlocks.registerStoneOreBlock(geoType, oreType, oreGrade);

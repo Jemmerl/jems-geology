@@ -1,17 +1,17 @@
 package com.jemmerl.jemsgeology.blocks;
 
-import com.jemmerl.jemsgeology.init.geology.ores.OreGrade;
-import com.jemmerl.jemsgeology.init.geology.ores.OreType;
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
+import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
+import com.jemmerl.jemsgeology.geology.ores.OreGrade;
+import com.jemmerl.jemsgeology.geology.ores.OreType;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.FallingBlock;
 
 public class FallingBaseGeoBlock extends FallingBlock implements IGeoBlock {
-    private final GeoType geoType;
+    private final IGeoType geoType;
     private final OreType oreType;
     private final OreGrade oreGrade;
 
-    public FallingBaseGeoBlock(AbstractBlock.Properties properties, GeoType geoType, OreType oreType, OreGrade oreGrade) {
+    public FallingBaseGeoBlock(AbstractBlock.Properties properties, IGeoType geoType, OreType oreType, OreGrade oreGrade) {
         super(properties);
         this.geoType = geoType;
         this.oreType = oreType;
@@ -23,7 +23,7 @@ public class FallingBaseGeoBlock extends FallingBlock implements IGeoBlock {
     }
 
     @Override
-    public GeoType getGeoType() {
+    public IGeoType getGeoType() {
         return geoType;
     }
 

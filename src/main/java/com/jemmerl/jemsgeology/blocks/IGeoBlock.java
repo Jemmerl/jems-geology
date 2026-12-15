@@ -1,8 +1,8 @@
 package com.jemmerl.jemsgeology.blocks;
 
-import com.jemmerl.jemsgeology.init.geology.ores.OreGrade;
-import com.jemmerl.jemsgeology.init.geology.ores.OreType;
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
+import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
+import com.jemmerl.jemsgeology.geology.ores.OreGrade;
+import com.jemmerl.jemsgeology.geology.ores.OreType;
 import net.minecraftforge.common.extensions.IForgeBlock;
 
 public interface IGeoBlock extends IForgeBlock {
@@ -14,5 +14,5 @@ public interface IGeoBlock extends IForgeBlock {
     OreGrade getGrade();
 
     // Return the stone type of the block
-    GeoType getGeoType();
+    IGeoType getGeoType();
 }

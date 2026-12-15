@@ -1,7 +1,7 @@
 package com.jemmerl.jemsgeology.blocks;
 
 import com.jemmerl.jemsgeology.entities.FallingCobbleEntity;
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
+import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.FallingBlock;
 import net.minecraft.block.material.Material;
@@ -16,14 +16,14 @@ import java.util.Random;
 
 public class FallingCobbleBlock extends FallingBlock {
 
-    private final GeoType geoType;
+    private final IGeoType geoType;
 
-    public FallingCobbleBlock(Properties properties, GeoType geoType) {
+    public FallingCobbleBlock(Properties properties, IGeoType geoType) {
         super(properties);
         this.geoType = geoType;
     }
 
-    public GeoType getGeoType() {
+    public IGeoType getGeoType() {
         return geoType;
     }
 

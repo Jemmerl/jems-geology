@@ -1,4 +1,4 @@
-package com.jemmerl.jemsgeology.init.geology.ores;
+package com.jemmerl.jemsgeology.geology.ores;
 
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;

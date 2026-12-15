@@ -1,8 +1,8 @@
-package com.jemmerl.jemsgeology.init.geology.georegistries;
+package com.jemmerl.jemsgeology.geology.geotypes.georegistries;
 
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
 import com.jemmerl.jemsgeology.init.ModBlocks;
 import com.jemmerl.jemsgeology.init.ModItems;
+import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraftforge.fml.RegistryObject;
@@ -21,7 +21,7 @@ public class SoftStoneGeoRegistry extends BaseGeoRegistry {
     private final RegistryObject<Block> rawSlab;
     private final RegistryObject<Block> rawStairs;
     
-    public SoftStoneGeoRegistry(GeoType geoType) {
+    public SoftStoneGeoRegistry(IGeoType geoType) {
         super(geoType);
         rockItem = ModItems.registerRockItem(geoType);
         cobbles = ModBlocks.registerCobblesBlock(geoType);
@@ -31,7 +31,7 @@ public class SoftStoneGeoRegistry extends BaseGeoRegistry {
                 () -> super.getBaseGeoBlock().getDefaultState());
     }
 
-    public SoftStoneGeoRegistry(GeoType geoType, Supplier<Item> customRockItem) {
+    public SoftStoneGeoRegistry(IGeoType geoType, Supplier<Item> customRockItem) {
         super(geoType);
         rockItem = customRockItem;
         cobbles = ModBlocks.registerCobblesBlock(geoType);

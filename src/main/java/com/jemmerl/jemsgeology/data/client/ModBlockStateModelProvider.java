@@ -1,13 +1,14 @@
 package com.jemmerl.jemsgeology.data.client;
 
 import com.jemmerl.jemsgeology.blocks.IGeoBlock;
-import com.jemmerl.jemsgeology.init.geology.ores.OreGrade;
-import com.jemmerl.jemsgeology.init.geology.ores.OreType;
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
+import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
+import com.jemmerl.jemsgeology.geology.ores.OreGrade;
+import com.jemmerl.jemsgeology.geology.ores.OreType;
+import com.jemmerl.jemsgeology.geology.geotypes.GeoType;
 import com.jemmerl.jemsgeology.init.ModBlocks;
-import com.jemmerl.jemsgeology.init.geology.georegistries.BaseGeoRegistry;
-import com.jemmerl.jemsgeology.init.geology.georegistries.HardStoneGeoRegistry;
-import com.jemmerl.jemsgeology.init.geology.georegistries.SoftStoneGeoRegistry;
+import com.jemmerl.jemsgeology.geology.geotypes.georegistries.BaseGeoRegistry;
+import com.jemmerl.jemsgeology.geology.geotypes.georegistries.HardStoneGeoRegistry;
+import com.jemmerl.jemsgeology.geology.geotypes.georegistries.SoftStoneGeoRegistry;
 import net.minecraft.block.*;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.state.properties.AttachFace;
@@ -143,7 +144,7 @@ public class ModBlockStateModelProvider extends BlockStateProvider {
 
 
     // Return the appropriate model file for a given block based on if it has different side textures
-    private ModelFile buildModelFile(GeoType geologyType, OreType oreType, OreGrade oreGrade, String basePath) {
+    private ModelFile buildModelFile(IGeoType geologyType, OreType oreType, OreGrade oreGrade, String basePath) {
         if (GeoType.SIDE_TEXTURE_MODELS.contains(geologyType)) {
             return buildModelDiffSides(basePath, oreType, oreGrade);
         } else {

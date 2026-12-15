@@ -1,6 +1,6 @@
 package com.jemmerl.jemsgeology.world.geobuilding.georegions.noise;
 
-import com.jemmerl.jemsgeology.init.NoiseInit;
+import com.jemmerl.jemsgeology.init.BuildersInit;
 import com.jemmerl.jemsgeology.util.Pair;
 import com.jemmerl.jemsgeology.util.noise.FastNoiseLite;
 import it.unimi.dsi.fastutil.ints.Int2IntLinkedOpenHashMap;
@@ -65,7 +65,7 @@ public class InstStrataNoise {
 //        float agePerc = Math.max(0f, Math.min(1f, 1f - (cellularCenter / )); // can make this nonlinear for more variation too
 
         float ageCoarse =  (cellCenter + (1.25f * (float)Math.sin(cellCenter*0.75f)));
-        float agePerc = 1f - (ageCoarse / (float)NoiseInit.BUILD_LIMIT);
+        float agePerc = 1f - (ageCoarse / (float) BuildersInit.BUILD_LIMIT);
         return (int)Math.floor(minAge + (agePerc * (maxAge-minAge)));
     }
 
@@ -150,7 +150,7 @@ public class InstStrataNoise {
     }
 
     private int getStrataSeed(int x, int y, int z) {
-        return NoiseInit.getWorldSeed() + Math.round(getStrataNoise(x, y, z, true) * 100000);
+        return BuildersInit.getWorldSeed() + Math.round(getStrataNoise(x, y, z, true) * 100000);
     }
 
 

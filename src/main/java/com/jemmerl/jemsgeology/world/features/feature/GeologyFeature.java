@@ -1,7 +1,7 @@
 package com.jemmerl.jemsgeology.world.features.feature;
 
 import com.jemmerl.jemsgeology.JemsGeology;
-import com.jemmerl.jemsgeology.init.NoiseInit;
+import com.jemmerl.jemsgeology.init.BuildersInit;
 import com.jemmerl.jemsgeology.world.geobuilding.GeoBuilder;
 import com.jemmerl.jemsgeology.world.geobuilding.UnbakedGeo;
 import com.jemmerl.jemsgeology.util.ReplaceStatus;
@@ -37,9 +37,11 @@ public class GeologyFeature extends Feature<NoFeatureConfig> {
     @Override
     public boolean generate(ISeedReader seedReader, ChunkGenerator generator, Random rand, BlockPos pos, NoFeatureConfig config) {
 
-        if (!NoiseInit.configured) { NoiseInit.initNoise(seedReader.getSeed()); }
+        if (!BuildersInit.configured) {
+            BuildersInit.init(seedReader.getSeed());
+        }
 
-        GeoBuilder geoBuilder = new GeoBuilder(seedReader, pos, rand, getMaxTerrainHeight(seedReader, pos));
+        GeoBuilder geoBuilder = new GeoBuilder(seedReader, pos, rand);
         UnbakedGeo[][][] wrapperArray = geoBuilder.build();
 
         IChunk chunk = seedReader.getChunk(pos);
@@ -61,9 +63,9 @@ public class GeologyFeature extends Feature<NoFeatureConfig> {
                         case FAILED:
                         case GEOBLOCK_STONE:
                         case GEOBLOCK_REGOLITH:
-                        case VANILLA_REGOLITH:
                         case GEOBLOCK_DETRITUS:
                             break;
+                        case VANILLA_REGOLITH:
                         case VANILLA_STONE:
 
                             // TODO Temp replacing of vanilla regolith to show surface stone conditions
@@ -80,21 +82,5 @@ public class GeologyFeature extends Feature<NoFeatureConfig> {
         }
 
         return true;
-    }
-
-    //todo temp, controls depth of regolith
-    private int getDepth(BlockPos pos) {
-        return 2;
-    }
-
-    private int getMaxTerrainHeight(ISeedReader world, BlockPos pos) {
-        int maxHeight = 0;
-        for (int x = 0; x < 16; x++) {
-            for (int z = 0; z < 16; z++) {
-                int height = world.getHeight(Heightmap.Type.OCEAN_FLOOR_WG, (pos.getX()+x), (pos.getZ()+z));
-                if (height > maxHeight) maxHeight = height;
-            }
-        }
-        return maxHeight;
     }
 }

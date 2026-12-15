@@ -1,11 +1,10 @@
 package com.jemmerl.jemsgeology.blocks;
 
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
-import com.jemmerl.jemsgeology.init.geology.ores.OreGrade;
-import com.jemmerl.jemsgeology.init.geology.ores.OreType;
+import com.jemmerl.jemsgeology.geology.geotypes.GeoType;
+import com.jemmerl.jemsgeology.geology.ores.OreGrade;
+import com.jemmerl.jemsgeology.geology.ores.OreType;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
-import net.minecraft.block.LeavesBlock;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.server.ServerWorld;
 

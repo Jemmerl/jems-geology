@@ -1,11 +1,12 @@
 package com.jemmerl.jemsgeology.data.server;
 
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
+import com.jemmerl.jemsgeology.api.GeoTypeAPI;
 import com.jemmerl.jemsgeology.init.ModBlocks;
 import com.jemmerl.jemsgeology.init.ModItems;
-import com.jemmerl.jemsgeology.init.geology.georegistries.BaseGeoRegistry;
-import com.jemmerl.jemsgeology.init.geology.georegistries.HardStoneGeoRegistry;
-import com.jemmerl.jemsgeology.init.geology.georegistries.SoftStoneGeoRegistry;
+import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
+import com.jemmerl.jemsgeology.geology.geotypes.georegistries.BaseGeoRegistry;
+import com.jemmerl.jemsgeology.geology.geotypes.georegistries.HardStoneGeoRegistry;
+import com.jemmerl.jemsgeology.geology.geotypes.georegistries.SoftStoneGeoRegistry;
 import net.minecraft.data.*;
 import net.minecraft.item.Item;
 
@@ -19,10 +20,10 @@ public class ModCobblestoneRecipeProvider extends RecipeProvider {
 
     @Override
     protected void registerRecipes(Consumer<IFinishedRecipe> consumer) {
-        for (GeoType geoType : GeoType.ALL_GEOTYPES) {
+        for (IGeoType geoType : GeoTypeAPI.getAllGeoTypes()) {
             BaseGeoRegistry geoRegistry = ModBlocks.GEO_BLOCKS.get(geoType);
             Item rockItem;
-            if (geoType.getHardness().ordinal() > 0) {
+            if (geoType.getHardGroup().ordinal() > 0) {
                 SoftStoneGeoRegistry softStoneGeoRegistry = (SoftStoneGeoRegistry) geoRegistry;
                 rockItem = softStoneGeoRegistry.getRockItem();
 
@@ -45,7 +46,7 @@ public class ModCobblestoneRecipeProvider extends RecipeProvider {
                 continue;
             }
 
-            if (geoType.getHardness().ordinal() > 1) {
+            if (geoType.getHardGroup().ordinal() > 1) {
                 HardStoneGeoRegistry hardStoneGeoRegistry = (HardStoneGeoRegistry) geoRegistry;
 
                 // Recipe to craft cobblestone

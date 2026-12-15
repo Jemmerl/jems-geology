@@ -1,6 +1,6 @@
 package com.jemmerl.jemsgeology.world.geobuilding.georegions.regions;
 
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
+import com.jemmerl.jemsgeology.init.geology.ModGeoTypes;
 import com.jemmerl.jemsgeology.util.UtilMethods;
 import com.jemmerl.jemsgeology.world.geobuilding.UnbakedGeo;
 import com.jemmerl.jemsgeology.world.geobuilding.georegions.noise.BasementRegionNoise;
@@ -61,7 +61,7 @@ public class OphioliteBasementRegion extends AbstractBasementRegion {
 
     @Override
     public UnbakedGeo getUnbakedGeo(int x, int y, int z) {
-        return new UnbakedGeo(GeoType.SANDSTONE);
+        return new UnbakedGeo(ModGeoTypes.SANDSTONE);
 //        double ux = x*Math.cos(aAngle)*Math.cos(bAngle);
 //        double uz = z*Math.sin(aAngle)*Math.cos(bAngle);
 //        double uy = y*Math.sin(bAngle);

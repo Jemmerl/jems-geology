@@ -1,11 +1,11 @@
-package com.jemmerl.jemsgeology.init.geology.georegistries;
+package com.jemmerl.jemsgeology.geology.geotypes.georegistries;
 
-import com.jemmerl.jemsgeology.init.geology.ores.OreGrade;
-import com.jemmerl.jemsgeology.init.geology.ores.OreType;
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
+import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
+import com.jemmerl.jemsgeology.geology.ores.OreGrade;
+import com.jemmerl.jemsgeology.geology.ores.OreType;
 import com.jemmerl.jemsgeology.init.ModBlocks;
 import com.jemmerl.jemsgeology.init.geology.ModGeoOres;
-import com.jemmerl.jemsgeology.init.geology.OreBlockRegistry;
+import com.jemmerl.jemsgeology.geology.OreBlockRegistry;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.item.Item;
@@ -18,11 +18,11 @@ import java.util.Map;
 
 public class BaseGeoRegistry {
 
-    private final GeoType geoType;
+    private final IGeoType geoType;
     private final RegistryObject<Block> baseGeoBlock;
     private final LinkedHashMap<OreType, OreBlockRegistry> oreRegistry;
 
-    public BaseGeoRegistry(GeoType geoType) {
+    public BaseGeoRegistry(IGeoType geoType) {
         this.geoType = geoType;
 
         baseGeoBlock = geoType.getGeoGroup().isRegolith() ?
@@ -50,7 +50,7 @@ public class BaseGeoRegistry {
     //          GETTERS         //
     //////////////////////////////
 
-    public GeoType getGeoType() { return geoType; }
+    public IGeoType getGeoType() { return geoType; }
 
     // TODO at the end of time (development), if base detritus blocks are never used (because sand-detritus with no
     //  ore is literally sand), then use a SWITCH statement in getBaseStone to remove them and return vanilla blocks.
@@ -92,7 +92,7 @@ public class BaseGeoRegistry {
     //          SETTERS         //
     //////////////////////////////
 
-    private LinkedHashMap<OreType, OreBlockRegistry> fillOreRegistry(GeoType geoType) {
+    private LinkedHashMap<OreType, OreBlockRegistry> fillOreRegistry(IGeoType geoType) {
         LinkedHashMap<OreType, OreBlockRegistry> oreMap = new LinkedHashMap<>();
         for (OreType oreType : ModGeoOres.getModOreTypes()) {
             if(oreType.getGeoPredicate().generatesIn(geoType)) {

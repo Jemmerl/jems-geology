@@ -1,6 +1,5 @@
 package com.jemmerl.jemsgeology.util;
 
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
 import it.unimi.dsi.fastutil.objects.Reference2IntMap;
 import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
 

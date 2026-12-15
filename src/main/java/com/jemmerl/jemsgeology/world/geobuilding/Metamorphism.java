@@ -1,30 +1,29 @@
 package com.jemmerl.jemsgeology.world.geobuilding;
 
-import com.google.common.collect.Sets;
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
-import com.jemmerl.jemsgeology.util.Pair;
-
-import java.util.Arrays;
-import java.util.EnumSet;
-import java.util.Set;
 import java.util.function.Function;
 
 public class Metamorphism {
 
-    // regional meta temps = >100C
+    // TODO do not wipe metamorphic properties when applying, as most properties are a function of PEAK values
+
+    // regional meta temps = >150C
     // regional meta pressure = >0 MPA
 
     public final Function<Integer, Integer> barrovianPvT = t -> (1000*(t - 1000) / 7 ) + 200;
 
     // todo note lower pressures/temps needed to merge regional and contact meta
+    //  Additionally, contact metamorphism that occurs at significant depth in Earth may be indistinguishable from regional metamorphism
 
-
-    // todo is this useful?
-    public enum MetaGrade {
-        VERYLOW,
-        LOW,
-        INTERMEDIATE,
-        HIGH
+    public enum MetaFacie {
+        DIAGENESIS,
+        ZEOLITE,
+        HORNFELS,
+        PP,
+        GREENSCHIST, // 300-500C,
+        AMPHIBOLITE, // 500-750C, 7-8kb
+        GRANULITE,
+        BLUESCHIST,
+        ECLOGITE
     }
 
     // TODO set this aside for now, major rabbit hole/incompelte
@@ -49,7 +48,20 @@ public class Metamorphism {
         GREISEN
         // alkalai metasomatisn
     }
+
+
+
+
+
+
 }
 
 
 
+/* FUTURE NOTES:
+* in oceans -> "the oceanic crust probably does not get
+metamorphosed beyond amphibolite facies conditions
+under most circumstances."
+
+
+ */

@@ -1,6 +1,6 @@
 package com.jemmerl.jemsgeology.capabilities.world.watertable;
 
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
+import com.jemmerl.jemsgeology.geology.geotypes.GeoEnum;
 import com.jemmerl.jemsgeology.init.ModBlocks;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -18,7 +18,7 @@ import javax.annotation.Nullable;
 // https://github.com/McJtyMods/LostCities
 public class DummyChunk extends ChunkPrimer {
 
-    private static final BlockState RHYOLITE = ModBlocks.GEO_BLOCKS.get(GeoType.GRAY_RHYOLITE).getBaseState();
+    private static final BlockState RHYOLITE = ModBlocks.GEO_BLOCKS.get(GeoEnum.GRAY_RHYOLITE).getBaseState();
 
 //    private final ChunkHeightmap heightmap;
 

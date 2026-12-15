@@ -1,8 +1,8 @@
 package com.jemmerl.jemsgeology.data.server;
 
 import com.jemmerl.jemsgeology.init.ModBlocks;
-import com.jemmerl.jemsgeology.init.geology.georegistries.BaseGeoRegistry;
-import com.jemmerl.jemsgeology.init.geology.georegistries.HardStoneGeoRegistry;
+import com.jemmerl.jemsgeology.geology.geotypes.georegistries.BaseGeoRegistry;
+import com.jemmerl.jemsgeology.geology.geotypes.georegistries.HardStoneGeoRegistry;
 import net.minecraft.data.CookingRecipeBuilder;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.IFinishedRecipe;

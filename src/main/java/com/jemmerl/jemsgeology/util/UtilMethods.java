@@ -24,6 +24,13 @@ public class UtilMethods {
                 {0.125f, 0.25f, 0.125f}     ,
                 {0.0625f, 0.125f, 0.0625f}  };
 
+    public static final float[][] gaussKernel5 = new float[][]
+            {   {1/273f, 4/273f, 7/273f, 4/273f, 1/273f}    ,
+                {4/273f, 16/273f, 26/273f, 16/273f, 4/273f} ,
+                {7/273f, 26/273f, 41/273f, 26/273f, 7/273f} ,
+                {4/273f, 16/273f, 26/273f, 16/273f, 4/273f} ,
+                {1/273f, 4/273f, 7/273f, 4/273f, 1/273f}    };
+
     // x1 ≤ x ≤ x2 and y1 ≤ y ≤ y2;
     public static float bilinearLerp(int x, int y, float x1, float x2, float y1, float y2, int Q11, int Q21, int Q12, int Q22) {
         float x2x = x2-x;

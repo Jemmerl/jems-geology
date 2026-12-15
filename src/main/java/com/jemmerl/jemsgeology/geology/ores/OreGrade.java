@@ -1,4 +1,4 @@
-package com.jemmerl.jemsgeology.init.geology.ores;
+package com.jemmerl.jemsgeology.geology.ores;
 
 public enum OreGrade {
 

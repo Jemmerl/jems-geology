@@ -1,6 +1,6 @@
 package com.jemmerl.jemsgeology.world.geobuilding.georegions.noise;
 
-import com.jemmerl.jemsgeology.init.NoiseInit;
+import com.jemmerl.jemsgeology.init.BuildersInit;
 import com.jemmerl.jemsgeology.util.noise.FastNoiseLite;
 
 // Used to generate the overarching DEFAULT unique basement strata formation areas.
@@ -15,7 +15,7 @@ public class BasementStrataRegionNoise {
     public static int getBasementStrataSeed(int x, int y, int z) {
         FastNoiseLite.Vector3 v3 = new FastNoiseLite.Vector3(x, y*.25f, z);
         basementStrataWarp.DomainWarp(v3);
-        return NoiseInit.getWorldSeed() + Math.round(basementStrataRegionNoise.GetNoise(v3.x, v3.z) * 1000000);
+        return BuildersInit.getWorldSeed() + Math.round(basementStrataRegionNoise.GetNoise(v3.x, v3.z) * 1000000);
     }
 
     public static void initNoise(long seed) {

@@ -1,4 +1,4 @@
-package com.jemmerl.jemsgeology.init.geology.ores;
+package com.jemmerl.jemsgeology.geology.ores;
 
 import com.jemmerl.jemsgeology.JemsGeology;
 
@@ -20,7 +20,7 @@ public class OreType /*implements IStringSerializable*/ {
     public static final OreType NONE = new OreType("none", JemsGeology.MOD_ID);
 
     private final String name;
-    private final String source;
+    private final String mod_id;
 
     private final boolean hasPoorOre;
     private final GeoLoot geoLoot;
@@ -28,8 +28,8 @@ public class OreType /*implements IStringSerializable*/ {
 
     private final GeoPredicate geoPredicate;
 
-    private OreType(String name, String source) {
-        this(name, source, false, GeoLoot.EMPTY, GeoLoot.EMPTY, GeoPredicate.ALL);
+    private OreType(String name, String mod_id) {
+        this(name, mod_id, false, GeoLoot.EMPTY, GeoLoot.EMPTY, GeoPredicate.ALL);
     }
 
     // Simplify commonly used (by me ofc) code, but also easy to see on the registration page if it has poor ore or not
@@ -41,9 +41,9 @@ public class OreType /*implements IStringSerializable*/ {
         }
     }
 
-    public OreType(String name, String source, boolean hasPoorOre, GeoLoot geoLoot, GeoLoot poorGeoLoot, GeoPredicate geoPredicate) {
+    public OreType(String name, String mod_id, boolean hasPoorOre, GeoLoot geoLoot, GeoLoot poorGeoLoot, GeoPredicate geoPredicate) {
         this.name = name.toLowerCase(Locale.ENGLISH);
-        this.source = source;
+        this.mod_id = mod_id;
 
         this.hasPoorOre = hasPoorOre;
         this.geoLoot = geoLoot;
@@ -51,12 +51,12 @@ public class OreType /*implements IStringSerializable*/ {
         this.geoPredicate = geoPredicate;
 
         if (!hasPoorOre && poorGeoLoot.hasPresetDrop()) {
-            JemsGeology.LOGGER.warn("OreType \"" + name + "\" from source \"" + source + "\" has a pre-set poor ore item without enabling poor ore.");
+            JemsGeology.LOGGER.warn("OreType \"" + name + "\" from source \"" + mod_id + "\" has a pre-set poor ore item without enabling poor ore.");
         }
     }
 
     public String getName() { return name; }
-    public String getSource() { return source; }
+    public String getModId() { return mod_id; }
     public boolean hasPoorOre() { return hasPoorOre; }
     public GeoLoot getGeoLoot() { return geoLoot; }
     public GeoLoot getPoorGeoLoot() { return poorGeoLoot; }

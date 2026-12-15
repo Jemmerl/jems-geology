@@ -1,6 +1,6 @@
 package com.jemmerl.jemsgeology.world.geobuilding.georegions.noise;
 
-import com.jemmerl.jemsgeology.init.NoiseInit;
+import com.jemmerl.jemsgeology.init.BuildersInit;
 import com.jemmerl.jemsgeology.util.UtilMethods;
 import com.jemmerl.jemsgeology.util.noise.FastNoiseLite;
 
@@ -24,7 +24,7 @@ public class BasementRegionNoise {
     private static final int BASEMENT_BASE_HEIGHT = 25;
 
     public static int getBasementRegionSeed(int x, int z) {
-        return NoiseInit.getWorldSeed() + Math.round(getRawBasementRegionNoise(x, z, false) * 100000);
+        return BuildersInit.getWorldSeed() + Math.round(getRawBasementRegionNoise(x, z, false) * 100000);
     }
 
     public static float getBasementRegionDist(int x, int z) {

@@ -1,7 +1,7 @@
-package com.jemmerl.jemsgeology.init.geology.georegistries;
+package com.jemmerl.jemsgeology.geology.geotypes.georegistries;
 
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
 import com.jemmerl.jemsgeology.init.ModBlocks;
+import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
 import net.minecraft.block.Block;
 import net.minecraftforge.fml.RegistryObject;
 
@@ -43,7 +43,7 @@ public class HardStoneGeoRegistry extends SoftStoneGeoRegistry {
     private final RegistryObject<Block> button;
     private final RegistryObject<Block> pressureplate;
 
-    public HardStoneGeoRegistry(GeoType geoType) {
+    public HardStoneGeoRegistry(IGeoType geoType) {
         super(geoType);
 
         cobblestone = ModBlocks.registerCobblestoneBlock(geoType);

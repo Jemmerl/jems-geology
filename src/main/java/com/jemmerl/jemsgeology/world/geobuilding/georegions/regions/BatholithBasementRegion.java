@@ -1,6 +1,8 @@
 package com.jemmerl.jemsgeology.world.geobuilding.georegions.regions;
 
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
+import com.jemmerl.jemsgeology.init.geology.ModGeoTypes;
+import com.jemmerl.jemsgeology.geology.geotypes.GeoEnum;
+import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
 import com.jemmerl.jemsgeology.util.RefWeightedProbPicker;
 import com.jemmerl.jemsgeology.world.geobuilding.UnbakedGeo;
 
@@ -12,27 +14,27 @@ public class BatholithBasementRegion extends AbstractBasementRegion {
     // TODO ore placement options
     // TODO this will eventually be data-created, including map / ores
 
-    private static HashMap<GeoType, Integer> buildMap() {
-        HashMap<GeoType, Integer> map = new HashMap<>();
-        map.put(GeoType.DIORITE, 5);
-        map.put(GeoType.GRANODIORITE, 8);
-        map.put(GeoType.PINK_GRANITE, 23);
-        map.put(GeoType.GRAY_GRANITE, 23);
-        map.put(GeoType.WHITE_GRANITE, 23);
-        map.put(GeoType.SYENITE, 7);
-        map.put(GeoType.GABBRO, 1);
-        map.put(GeoType.ANORTHOSITE, 10);
+    private static HashMap<IGeoType, Integer> buildMap() {
+        HashMap<IGeoType, Integer> map = new HashMap<>();
+        map.put(ModGeoTypes.DIORITE, 5);
+        map.put(ModGeoTypes.GRANODIORITE, 8);
+        map.put(ModGeoTypes.PINK_GRANITE, 23);
+        map.put(ModGeoTypes.GRAY_GRANITE, 23);
+        map.put(ModGeoTypes.WHITE_GRANITE, 23);
+        map.put(ModGeoTypes.SYENITE, 7);
+        map.put(ModGeoTypes.GABBRO, 1);
+        map.put(ModGeoTypes.ANORTHOSITE, 10);
         return map;
     }
 
-    private final GeoType baseRock;
+    private final IGeoType baseRock;
     private final int age;
     private final float scalingPerc;
 
     public BatholithBasementRegion(int seed) {
         super(seed);
         Random random = new Random(seed + 816622703);
-        this.baseRock = new RefWeightedProbPicker<>(buildMap(), GeoType.EMPTY)
+        this.baseRock = new RefWeightedProbPicker<>(buildMap(), GeoEnum.EMPTY)
                 .pickRandom(random);
         this.age = 100;
         this.scalingPerc = 1f - (0.55f + random.nextFloat() * (0.85f - 0.55f));

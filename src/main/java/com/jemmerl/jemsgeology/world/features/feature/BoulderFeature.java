@@ -1,9 +1,9 @@
 package com.jemmerl.jemsgeology.world.features.feature;
 
 import com.jemmerl.jemsgeology.JemsGeology;
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
 import com.jemmerl.jemsgeology.init.ModBlocks;
 import com.jemmerl.jemsgeology.init.ServerConfig;
+import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
 import com.jemmerl.jemsgeology.util.ReplaceStatus;
 import com.jemmerl.jemsgeology.world.features.config.BoulderFeatureConfig;
 import com.mojang.serialization.Codec;
@@ -18,6 +18,7 @@ import net.minecraft.world.gen.feature.Feature;
 
 import java.util.Random;
 
+// TODO rework this. maybe add some "broken" boulder parts too? @desrt varnish
 public class BoulderFeature extends Feature<BoulderFeatureConfig> {
     public BoulderFeature(Codec<BoulderFeatureConfig> codec) {
         super(codec);
@@ -29,8 +30,6 @@ public class BoulderFeature extends Feature<BoulderFeatureConfig> {
 //            return false;
 //        }
 
-        //LootPredicateManager
-
         // Place boulder in center of chunk +/-4 blocks in any direction (12x12 valid area vs 16x16 for buffer)
         BlockPos placePos = pos.add((8 + rand.nextInt(5)), 0, (8 + rand.nextInt(5)));
 //        Biome biome = reader.getBiome(placePos);
@@ -38,7 +37,7 @@ public class BoulderFeature extends Feature<BoulderFeatureConfig> {
 //            return false;
 //        }
 
-        GeoType geoType = config.getStoneState(rand);
+        IGeoType geoType = config.getBoulderStone(rand);
         if (buildBoulder(config, reader, rand, placePos, geoType, false)) {
             // Attempt to place smaller side boulders up to the max allowed, 50% chance for each
             for (int i = 0; i < config.max_side_boulders; i++) {
@@ -52,7 +51,7 @@ public class BoulderFeature extends Feature<BoulderFeatureConfig> {
 
 
     // todo vertical rotation? :3
-    private boolean buildBoulder(BoulderFeatureConfig config, ISeedReader reader, Random rand, BlockPos pos, GeoType geoType, boolean adjacent) {
+    private boolean buildBoulder(BoulderFeatureConfig config, ISeedReader reader, Random rand, BlockPos pos, IGeoType geoType, boolean adjacent) {
         final BlockState boulderState = ModBlocks.GEO_BLOCKS.get(geoType).getBaseState();
         int radA = rand.nextInt(config.max_radius_a - config.min_radius_a + 1) + config.min_radius_a;
         int radB = rand.nextInt(config.max_radius_b - config.min_radius_b + 1) + config.min_radius_b;

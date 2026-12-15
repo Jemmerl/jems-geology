@@ -1,8 +1,8 @@
 package com.jemmerl.jemsgeology.blocks;
 
-import com.jemmerl.jemsgeology.init.geology.ores.OreGrade;
-import com.jemmerl.jemsgeology.init.geology.ores.OreType;
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
+import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
+import com.jemmerl.jemsgeology.geology.ores.OreGrade;
+import com.jemmerl.jemsgeology.geology.ores.OreType;
 import com.jemmerl.jemsgeology.init.ServerConfig;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -16,7 +16,7 @@ import net.minecraft.world.IWorld;
 import net.minecraft.world.World;
 
 public class StoneGeoBlock extends BaseGeoBlock {
-    public StoneGeoBlock(Properties properties, GeoType geoType, OreType oreType, OreGrade oreGrade) {
+    public StoneGeoBlock(Properties properties, IGeoType geoType, OreType oreType, OreGrade oreGrade) {
         super(properties, geoType, oreType, oreGrade);
     }
 

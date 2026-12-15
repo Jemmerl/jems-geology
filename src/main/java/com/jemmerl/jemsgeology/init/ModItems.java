@@ -1,10 +1,10 @@
 package com.jemmerl.jemsgeology.init;
 
 import com.jemmerl.jemsgeology.JemsGeology;
-import com.jemmerl.jemsgeology.init.geology.ores.OreType;
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
+import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
+import com.jemmerl.jemsgeology.geology.ores.OreType;
 import com.jemmerl.jemsgeology.init.geology.ModGeoOres;
-import com.jemmerl.jemsgeology.init.geology.OreItemRegistry;
+import com.jemmerl.jemsgeology.geology.OreItemRegistry;
 import com.jemmerl.jemsgeology.items.QuarryItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemTier;
@@ -63,7 +63,7 @@ public class ModItems {
     //////////////////////////
 
     // Rock Item Creation and Registration
-    public static RegistryObject<Item> registerRockItem(GeoType geoType) {
+    public static RegistryObject<Item> registerRockItem(IGeoType geoType) {
         return ITEMS.register((geoType.getName() + "_rock"), () -> new Item(new Item.Properties().group(ModItemGroups.JEMSGEO_COBBLE_GROUP)));
     }
 

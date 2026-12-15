@@ -6,11 +6,16 @@ import com.jemmerl.jemsgeology.capabilities.world.watertable.WaterTableCapabilit
 import com.jemmerl.jemsgeology.capabilities.world.chunkgenned.ChunkGennedCapability;
 import com.jemmerl.jemsgeology.capabilities.world.deposit.DepositCapability;
 import com.jemmerl.jemsgeology.capabilities.world.deposit.IDepositCap;
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
+import com.jemmerl.jemsgeology.init.geology.ModGeoTypes;
+import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
+import com.jemmerl.jemsgeology.geology.geotypes.props.GeoProp;
 import com.jemmerl.jemsgeology.world.geobuilding.georegions.BasementGenerator;
+import com.jemmerl.jemsgeology.world.geobuilding.weathering.RegolithBuilder;
+import com.jemmerl.jemsgeology.world.geobuilding.weathering.WeatheringWrapper;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.ISeedReader;
+import net.minecraft.world.gen.Heightmap;
 
 import java.util.Random;
 
@@ -40,14 +45,14 @@ public class GeoBuilder {
     // TODO I think it may be best to inherently process chunks by the column. If everything is designed that way,
     //  then there should never be issues with post-placing ores as the column can just recalculate.
 
-    public GeoBuilder(ISeedReader world, BlockPos pos, Random rand, int maxHeight) {
-        wrapperArray = new UnbakedGeo[16][16][maxHeight];
-        deformArray = new short[16][16][maxHeight];
-
+    public GeoBuilder(ISeedReader world, BlockPos pos, Random rand) {
+        this.maxHeight = getMaxTerrainHeight(world, pos);
         this.world = world;
-        this.maxHeight = maxHeight;
         this.cornerPos = pos;
         this.rand = rand;
+
+        wrapperArray = new UnbakedGeo[16][16][maxHeight];
+        deformArray = new short[16][16][maxHeight];
 
 //        this.deformHeights = new int[16][this.chunkReader.getMaxHeight()][16];
 
@@ -154,7 +159,7 @@ public class GeoBuilder {
                 for (int y = 0; y < wrapperArray[0][0].length; y++) {
                     // todo make a method in unbaked to make this cleaner?
                     UnbakedGeo unbakedGeo = wrapperArray[x][z][y];
-                    if (unbakedGeo.isEmpty()) unbakedGeo.setGeoType(GeoType.LIMESTONE);
+                    if (unbakedGeo.isEmpty()) unbakedGeo.setGeoType(ModGeoTypes.LIMESTONE);
                 }
             }
         }
@@ -163,8 +168,26 @@ public class GeoBuilder {
 
 
     private void applyRegolith() {
-        // generate depth map
-        // convert to regolith above depth map
+        for (int x = 0; x < wrapperArray.length; x++) {
+            for (int z = 0; z < wrapperArray[0].length; z++) {
+                int adjX = cornerPos.getX()+x;
+                int adjZ = cornerPos.getZ()+z;
+                int surfaceHeight = world.getHeight(Heightmap.Type.OCEAN_FLOOR_WG, adjX, adjZ);
+
+                WeatheringWrapper weathering = RegolithBuilder.getWeathering(world, adjX, adjZ);
+                if (weathering.potential <= 0) break;
+
+                for (int y = surfaceHeight; y > 0; y--) {
+                    IGeoType currGeoType = wrapperArray[x][z][y].getGeoType();
+                    GeoProp currGeoProp = currGeoType.getGeoProp();
+                    weathering.potential -= currGeoProp.getWeatherResist();
+                    wrapperArray[x][z][y].setGeoType(currGeoProp.getWeatherFunct().apply(weathering, currGeoType));
+                    if (weathering.potential <= 0) break;
+                }
+            }
+        }
+
+
     }
 
 
@@ -178,6 +201,17 @@ public class GeoBuilder {
         short[][][] totalDeformArray = new short[16][maxHeight][16];
 
         return totalDeformArray;
+    }
+
+    private int getMaxTerrainHeight(ISeedReader world, BlockPos pos) {
+        int maxHeight = 0;
+        for (int x = 0; x < 16; x++) {
+            for (int z = 0; z < 16; z++) {
+                int height = world.getHeight(Heightmap.Type.OCEAN_FLOOR_WG, (pos.getX()+x), (pos.getZ()+z));
+                if (height > maxHeight) maxHeight = height;
+            }
+        }
+        return maxHeight+1;
     }
 
 

@@ -1,10 +1,12 @@
-package com.jemmerl.jemsgeology.init.geology.geotypes;
+package com.jemmerl.jemsgeology.geology.geotypes;
 
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Sets;
+import com.jemmerl.jemsgeology.api.GeoTypeAPI;
+import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 
-import java.util.Arrays;
 import java.util.EnumSet;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 // JEM'S NOTES:
@@ -96,20 +98,19 @@ public enum GeoGroup {
         return geoGroups.stream().anyMatch(this::is);
     }
 
-    public EnumSet<GeoType> getAllGeoTypes() {
-        return Arrays.stream(GeoType.values())
+    public Set<IGeoType> getAllGeoTypes() {
+        return GeoTypeAPI.getAllGeoTypes().stream()
                 .filter(geoType -> geoType.getGeoGroup().is(this))
-                .collect(Collectors.toCollection(() -> EnumSet.noneOf(GeoType.class)));
+                .collect(Collectors.toCollection(ObjectOpenHashSet::new));
     }
 
-    public static EnumSet<GeoType> getAllGeoTypesIn(GeoGroup geoGroup) {
+    public static Set<IGeoType> getAllGeoTypesIn(GeoGroup geoGroup) {
         return getAllGeoTypesIn(EnumSet.of(geoGroup));
     }
 
-    public static EnumSet<GeoType> getAllGeoTypesIn(EnumSet<GeoGroup> geoGroups) {
-        return Arrays.stream(GeoType.values())
-                .filter(geoType -> geoType.getGeoGroup().isAny(geoGroups))
-                .collect(Collectors.toCollection(() -> EnumSet.noneOf(GeoType.class)));
+    public static Set<IGeoType> getAllGeoTypesIn(EnumSet<GeoGroup> geoGroups) {
+        return GeoTypeAPI.getAllGeoTypes().stream().filter(geoType -> geoType.getGeoGroup().isAny(geoGroups))
+                .collect(Collectors.toCollection(ObjectOpenHashSet::new));
     }
 
     // "Relatively" slow to run, but should not be called outside of initialization anyway. Its goal is to ensure
@@ -120,23 +121,17 @@ public enum GeoGroup {
         return simplifiedGeoGroups;
     }
 
-    public static EnumSet<GeoType> simplifyGeoTypes(final EnumSet<GeoType> geoTypes, final EnumSet<GeoGroup> geoGroups) {
-        EnumSet<GeoType> simplifiedGeoTypes = EnumSet.copyOf(geoTypes);
+    public static Set<IGeoType> simplifyGeoTypes(final Set<IGeoType> geoTypes, final EnumSet<GeoGroup> geoGroups) {
+        ObjectOpenHashSet<IGeoType> simplifiedGeoTypes = new ObjectOpenHashSet<>(geoTypes);
         simplifiedGeoTypes.removeIf(geoType -> geoType.getGeoGroup().isAny(geoGroups));
         return simplifiedGeoTypes;
     }
 
 
     public enum GeoGroupType {
-        EMPTY("empty"),
-        STONE("stone"),
-        REGOLITH("regolith");
-
-        private final String name;
-
-        GeoGroupType(String name) {
-            this.name = name;
-        }
+        EMPTY,
+        STONE,
+        REGOLITH;
     }
 
 }

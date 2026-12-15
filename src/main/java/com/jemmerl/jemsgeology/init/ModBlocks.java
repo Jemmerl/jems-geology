@@ -1,14 +1,17 @@
 package com.jemmerl.jemsgeology.init;
 
 import com.jemmerl.jemsgeology.JemsGeology;
+import com.jemmerl.jemsgeology.api.GeoTypeAPI;
 import com.jemmerl.jemsgeology.blocks.*;
-import com.jemmerl.jemsgeology.init.geology.geotypes.props.Hardness;
-import com.jemmerl.jemsgeology.init.geology.ores.OreGrade;
-import com.jemmerl.jemsgeology.init.geology.ores.OreType;
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
-import com.jemmerl.jemsgeology.init.geology.georegistries.BaseGeoRegistry;
-import com.jemmerl.jemsgeology.init.geology.georegistries.HardStoneGeoRegistry;
-import com.jemmerl.jemsgeology.init.geology.georegistries.SoftStoneGeoRegistry;
+import com.jemmerl.jemsgeology.init.geology.ModGeoTypes;
+import com.jemmerl.jemsgeology.geology.geotypes.GeoEnum;
+import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
+import com.jemmerl.jemsgeology.geology.geotypes.props.HardGroup;
+import com.jemmerl.jemsgeology.geology.ores.OreGrade;
+import com.jemmerl.jemsgeology.geology.ores.OreType;
+import com.jemmerl.jemsgeology.geology.geotypes.georegistries.BaseGeoRegistry;
+import com.jemmerl.jemsgeology.geology.geotypes.georegistries.HardStoneGeoRegistry;
+import com.jemmerl.jemsgeology.geology.geotypes.georegistries.SoftStoneGeoRegistry;
 import net.minecraft.block.*;
 import net.minecraft.block.material.Material;
 import net.minecraft.item.BlockItem;
@@ -46,15 +49,20 @@ public class ModBlocks {
     //      BLOCK REGISTRATION      //
     //////////////////////////////////
 
-    public static final LinkedHashMap<GeoType, BaseGeoRegistry> GEO_BLOCKS = buildGeoBlocks();
-    private static LinkedHashMap<GeoType, BaseGeoRegistry> buildGeoBlocks() {
-        LinkedHashMap<GeoType, BaseGeoRegistry> geoBlocks = new LinkedHashMap<>();
-        for (GeoType geoType : GeoType.ALL_GEOTYPES) {
-            Hardness hardness = geoType.getHardness();
-            if (hardness == Hardness.HARD) {
+
+
+
+    public static final LinkedHashMap<IGeoType, BaseGeoRegistry> GEO_BLOCKS = buildGeoBlocks();
+    private static LinkedHashMap<IGeoType, BaseGeoRegistry> buildGeoBlocks() {
+        LinkedHashMap<IGeoType, BaseGeoRegistry> geoBlocks = new LinkedHashMap<>();
+        for (IGeoType geoType : GeoTypeAPI.getAllGeoTypes()) {
+            if (geoType == GeoEnum.EMPTY) continue;
+
+            HardGroup hardGroup = geoType.getHardGroup();
+            if (hardGroup == HardGroup.HARD) {
                 geoBlocks.put(geoType, new HardStoneGeoRegistry(geoType));
                 continue;
-            } else if (hardness == Hardness.SOFT) {
+            } else if (hardGroup == HardGroup.SOFT) {
                 if (geoType.getGeoLoot().hasPresetDrop()) {
                     geoBlocks.put(geoType, new SoftStoneGeoRegistry(geoType, geoType.getGeoLoot().getPresetDrop()));
                 } else {
@@ -91,7 +99,7 @@ public class ModBlocks {
     ///////////////////////////////
 
     // For base stone blocks
-    public static <T extends Block>RegistryObject<T> registerStoneGeoBlock(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerStoneGeoBlock(IGeoType geoType) {
         String blockTypeName = (geoType.getGeoGroup().isRegolith()) ? "_detritus" : "_stone";
         String name = geoType.getName() + blockTypeName;
         Supplier<T> blockSupplier = () -> (T) new StoneGeoBlock(getStoneProp(geoType), geoType, OreType.NONE, OreGrade.NONE);
@@ -99,7 +107,7 @@ public class ModBlocks {
     }
 
     // For ore-bearing stone blocks
-    public static <T extends Block>RegistryObject<T> registerStoneOreBlock(GeoType geoType, OreType oreType, OreGrade oreGrade) {
+    public static <T extends Block>RegistryObject<T> registerStoneOreBlock(IGeoType geoType, OreType oreType, OreGrade oreGrade) {
         String blockTypeName = (geoType.getGeoGroup().isRegolith()) ? "_detritus" : "_stone";
         String name = geoType.getName() + blockTypeName + "/" + oreType.getName() + "/" + oreGrade.getName();
         Supplier<T> blockSupplier = () -> (T) new StoneGeoBlock(getStoneProp(geoType), geoType, oreType, oreGrade);
@@ -107,58 +115,48 @@ public class ModBlocks {
     }
 
 //    // For base regolith blocks
-//    public static <T extends Block>RegistryObject<T> registerRegolithGeoBlock(GeoType geoType) {
+//    public static <T extends Block>RegistryObject<T> registerRegolithGeoBlock(IGeoType geoType) {
 //        String name = geoType.getName() + "_regolith";
 //        Supplier<T> blockSupplier = () -> (T) new RegolithGeoBlock(getRegolithProp(geoType), geoType, ModGeoOres.NONE, Grade.NONE);
 //        return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_BASE_STONE_GROUP);
 //    }
 //
 //    // For ore-bearing regolith blocks
-//    public static <T extends Block>RegistryObject<T> registerRegolithOreBlock(GeoType geoType, OreType oreType, Grade grade) {
+//    public static <T extends Block>RegistryObject<T> registerRegolithOreBlock(IGeoType geoType, OreType oreType, Grade grade) {
 //        String name = geoType.getName() + "_regolith/" + oreType.getName() + "/" + grade.getName();
 //        Supplier<T> blockSupplier = () -> (T) new RegolithGeoBlock(getRegolithProp(geoType), geoType, oreType, grade);
 //        return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_ORE_BLOCK_GROUP);
 //    }
 
     // For base detritus blocks
-    public static <T extends Block>RegistryObject<T> registerRegolithGeoBlock(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerRegolithGeoBlock(IGeoType geoType) {
         String name = geoType.getName() + "_rego";
         return registerBlock(name, buildRegolithBlock(geoType, OreType.NONE, OreGrade.NONE), ModItemGroups.JEMSGEO_BASE_STONE_GROUP);
     }
 
     // For ore-bearing detritus blocks
-    public static <T extends Block>RegistryObject<T> registerRegolithOreBlock(GeoType geoType, OreType oreType, OreGrade oreGrade) {
+    public static <T extends Block>RegistryObject<T> registerRegolithOreBlock(IGeoType geoType, OreType oreType, OreGrade oreGrade) {
         String name = geoType.getName() + "_rego/" + oreType.getName() + "/" + oreGrade.getName();
         return registerBlock(name, buildRegolithBlock(geoType, oreType, oreGrade), ModItemGroups.JEMSGEO_ORE_BLOCK_GROUP);
     }
 
     // TODO needs to be more dynamic if I ever want GeoTypes to be API'd as well.
     // Build the correct detritus block given its geology type
-    private static <T extends Block>Supplier<T> buildRegolithBlock(GeoType geoType, OreType oreType, OreGrade oreGrade) {
-        switch (geoType) {
-            case DIRT:
-            case COARSE_DIRT:
-            case LATERITE:
-                return () -> (T) new BaseGeoBlock(DIRT_PROP, geoType, oreType, oreGrade);
-            case CLAY:
-                return () -> (T) new BaseGeoBlock(CLAY_PROP, geoType, oreType, oreGrade);
-            case SAND:
-            case RED_SAND:
-            case PINK_SAND:
-            case BLACK_SAND:
-            case WHITE_SAND:
-            case DUNE_SAND:
-            case GYPSUM_SAND:
-                return () -> (T) new FallingBaseGeoBlock(SAND_PROP, geoType, oreType, oreGrade);
-            case GRAVEL:
-                return () -> (T) new FallingBaseGeoBlock(GRAVEL_PROP, geoType, oreType, oreGrade);
-            default:
-                JemsGeology.LOGGER.error("Missing regolith block: {} registration case!", geoType.getName());
-                return null;
+    private static <T extends Block>Supplier<T> buildRegolithBlock(IGeoType geoType, OreType oreType, OreGrade oreGrade) {
+        if (geoType.equals(ModGeoTypes.DIRT) || geoType.equals(ModGeoTypes.COARSE_DIRT) || geoType.equals(ModGeoTypes.LATERITE)) {
+            return () -> (T) new BaseGeoBlock(DIRT_PROP, geoType, oreType, oreGrade);
+        } else if (geoType.equals(ModGeoTypes.CLAY)) {
+            return () -> (T) new BaseGeoBlock(CLAY_PROP, geoType, oreType, oreGrade);
+        } else if (geoType.equals(ModGeoTypes.SAND) || geoType.equals(ModGeoTypes.RED_SAND) || geoType.equals(ModGeoTypes.PINK_SAND) || geoType.equals(ModGeoTypes.BLACK_SAND) || geoType.equals(ModGeoTypes.WHITE_SAND) || geoType.equals(ModGeoTypes.DUNE_SAND) || geoType.equals(ModGeoTypes.GYPSUM_SAND)) {
+            return () -> (T) new FallingBaseGeoBlock(SAND_PROP, geoType, oreType, oreGrade);
+        } else if (geoType.equals(ModGeoTypes.GRAVEL)) {
+            return () -> (T) new FallingBaseGeoBlock(GRAVEL_PROP, geoType, oreType, oreGrade);
         }
+        JemsGeology.LOGGER.error("Missing regolith block: {} registration case!", geoType.getName());
+        return null;
     }
 
-    public static <T extends Block>RegistryObject<T> registerCobblesBlock(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerCobblesBlock(IGeoType geoType) {
         String name = geoType.getName() + "_cobbles";
         Supplier<T> blockSupplier = () -> (T) new FallingCobbleBlock(getCobblesProp(geoType), geoType);
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_COBBLE_GROUP, 16);
@@ -169,55 +167,55 @@ public class ModBlocks {
     //      DECORATIVE BLOCKS       //
     //////////////////////////////////
 
-    public static <T extends Block>RegistryObject<T> registerCobblestoneBlock(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerCobblestoneBlock(IGeoType geoType) {
         String name = geoType.getName() + "_cobblestone";
         Supplier<T> blockSupplier = () -> (T) new Block(getDecorCobbleProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_COBBLE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerMossyCobblestoneBlock(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerMossyCobblestoneBlock(IGeoType geoType) {
         String name = "mossy_" + geoType.getName() + "_cobblestone";
         Supplier<T> blockSupplier = () -> (T) new Block(getDecorCobbleProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_COBBLE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerPolishedStoneBlock(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerPolishedStoneBlock(IGeoType geoType) {
         String name = "polished_" + geoType.getName() + "_stone";
         Supplier<T> blockSupplier = () -> (T) new Block(getBrickPolishedStoneProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerBricksBlock(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerBricksBlock(IGeoType geoType) {
         String name = geoType.getName() + "_bricks";
         Supplier<T> blockSupplier = () -> (T) new Block(getBrickPolishedStoneProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerMossyBricksBlock(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerMossyBricksBlock(IGeoType geoType) {
         String name = "mossy_" + geoType.getName() + "_bricks";
         Supplier<T> blockSupplier = () -> (T) new Block(getBrickPolishedStoneProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerChiseledBlock(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerChiseledBlock(IGeoType geoType) {
         String name = "chiseled_" + geoType.getName();
         Supplier<T> blockSupplier = () -> (T) new Block(getBrickPolishedStoneProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerCrackedBlock(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerCrackedBlock(IGeoType geoType) {
         String name = "cracked_" + geoType.getName() + "_bricks";
         Supplier<T> blockSupplier = () -> (T) new Block(getBrickPolishedStoneProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerPillarBlock(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerPillarBlock(IGeoType geoType) {
         String name = geoType.getName() + "_pillar";
         Supplier<T> blockSupplier = () -> (T) new RotatedPillarBlock(getBrickPolishedStoneProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerButtonBlock(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerButtonBlock(IGeoType geoType) {
         String name = geoType.getName() + "_button";
         Supplier<T> blockSupplier = () -> (T) new StoneButtonBlock(
                 AbstractBlock.Properties.create(Material.MISCELLANEOUS)
@@ -225,7 +223,7 @@ public class ModBlocks {
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerPressurePlateBlock(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerPressurePlateBlock(IGeoType geoType) {
         String name = geoType.getName() + "_pressure_plate";
         Supplier<T> blockSupplier = () -> (T) new PressurePlateBlock(PressurePlateBlock.Sensitivity.MOBS,
                 AbstractBlock.Properties.create(Material.ROCK, geoType.getMaterialColor())
@@ -238,37 +236,37 @@ public class ModBlocks {
     //    SLABS    //
     /////////////////
 
-    public static <T extends Block>RegistryObject<T> registerCobbleSlab(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerCobbleSlab(IGeoType geoType) {
         String name = geoType.getName() + "_cobble_slab";
         Supplier<T> blockSupplier = () -> (T) new SlabBlock(getDecorCobbleProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerMossyCobbleSlab(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerMossyCobbleSlab(IGeoType geoType) {
         String name = "mossy_" + geoType.getName() + "_cobble_slab";
         Supplier<T> blockSupplier = () -> (T) new SlabBlock(getDecorCobbleProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerRawStoneSlab(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerRawStoneSlab(IGeoType geoType) {
         String name = geoType.getName() + "_slab";
         Supplier<T> blockSupplier = () -> (T) new SlabBlock(getDecorCobbleProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerPolishedSlab(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerPolishedSlab(IGeoType geoType) {
         String name = "polished_" + geoType.getName() + "_slab";
         Supplier<T> blockSupplier = () -> (T) new SlabBlock(getBrickPolishedStoneProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerBrickSlab(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerBrickSlab(IGeoType geoType) {
         String name = geoType.getName() + "_brick_slab";
         Supplier<T> blockSupplier = () -> (T) new SlabBlock(getBrickPolishedStoneProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerMossyBrickSlab(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerMossyBrickSlab(IGeoType geoType) {
         String name = "mossy_" + geoType.getName() + "_brick_slab";
         Supplier<T> blockSupplier = () -> (T) new SlabBlock(getBrickPolishedStoneProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
@@ -279,37 +277,37 @@ public class ModBlocks {
     //    STAIRS    //
     //////////////////
 
-    public static <T extends Block>RegistryObject<T> registerCobbleStairs(GeoType geoType, java.util.function.Supplier<BlockState> state) {
+    public static <T extends Block>RegistryObject<T> registerCobbleStairs(IGeoType geoType, java.util.function.Supplier<BlockState> state) {
         String name = geoType.getName() + "_cobble_stairs";
         Supplier<T> blockSupplier = () -> (T) new StairsBlock(state, getDecorCobbleProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerMossyCobbleStairs(GeoType geoType, java.util.function.Supplier<BlockState> state) {
+    public static <T extends Block>RegistryObject<T> registerMossyCobbleStairs(IGeoType geoType, java.util.function.Supplier<BlockState> state) {
         String name = "mossy_" + geoType.getName() + "_cobble_stairs";
         Supplier<T> blockSupplier = () -> (T) new StairsBlock(state, getDecorCobbleProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerRawStoneStairs(GeoType geoType, java.util.function.Supplier<BlockState> state) {
+    public static <T extends Block>RegistryObject<T> registerRawStoneStairs(IGeoType geoType, java.util.function.Supplier<BlockState> state) {
         String name = geoType.getName() + "_stairs";
         Supplier<T> blockSupplier = () -> (T) new StairsBlock(state, getDecorCobbleProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerPolishedStairs(GeoType geoType, java.util.function.Supplier<BlockState> state) {
+    public static <T extends Block>RegistryObject<T> registerPolishedStairs(IGeoType geoType, java.util.function.Supplier<BlockState> state) {
         String name = "polished_" + geoType.getName() + "_stairs";
         Supplier<T> blockSupplier = () -> (T) new StairsBlock(state, getBrickPolishedStoneProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerBrickStairs(GeoType geoType, java.util.function.Supplier<BlockState> state) {
+    public static <T extends Block>RegistryObject<T> registerBrickStairs(IGeoType geoType, java.util.function.Supplier<BlockState> state) {
         String name = geoType.getName() + "_brick_stairs";
         Supplier<T> blockSupplier = () -> (T) new StairsBlock(state, getBrickPolishedStoneProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerMossyBrickStairs(GeoType geoType, java.util.function.Supplier<BlockState> state) {
+    public static <T extends Block>RegistryObject<T> registerMossyBrickStairs(IGeoType geoType, java.util.function.Supplier<BlockState> state) {
         String name = "mossy_" + geoType.getName() + "_brick_stairs";
         Supplier<T> blockSupplier = () -> (T) new StairsBlock(state, getBrickPolishedStoneProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
@@ -320,37 +318,37 @@ public class ModBlocks {
     //    WALLS    //
     /////////////////
 
-    public static <T extends Block>RegistryObject<T> registerCobbleWall(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerCobbleWall(IGeoType geoType) {
         String name = geoType.getName() + "_cobble_wall";
         Supplier<T> blockSupplier = () -> (T) new WallBlock(getDecorCobbleProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerMossyCobbleWall(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerMossyCobbleWall(IGeoType geoType) {
         String name = "mossy_" + geoType.getName() + "_cobble_wall";
         Supplier<T> blockSupplier = () -> (T) new WallBlock(getDecorCobbleProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerRawStoneWall(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerRawStoneWall(IGeoType geoType) {
         String name = geoType.getName() + "_wall";
         Supplier<T> blockSupplier = () -> (T) new WallBlock(getDecorCobbleProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerPolishedStoneWall(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerPolishedStoneWall(IGeoType geoType) {
         String name = "polished_" + geoType.getName() + "_wall";
         Supplier<T> blockSupplier = () -> (T) new WallBlock(getBrickPolishedStoneProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerBrickWall(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerBrickWall(IGeoType geoType) {
         String name = geoType.getName() + "_brick_wall";
         Supplier<T> blockSupplier = () -> (T) new WallBlock(getBrickPolishedStoneProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
     }
 
-    public static <T extends Block>RegistryObject<T> registerMossyBrickWall(GeoType geoType) {
+    public static <T extends Block>RegistryObject<T> registerMossyBrickWall(IGeoType geoType) {
         String name = "mossy_" + geoType.getName() + "_brick_wall";
         Supplier<T> blockSupplier = () -> (T) new WallBlock(getBrickPolishedStoneProp(geoType));
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_DECOR_STONE_GROUP);
@@ -360,32 +358,33 @@ public class ModBlocks {
     //      PROPERTY BUILDERS      //
     /////////////////////////////////
 
-    private static AbstractBlock.Properties getGeneralStoneProp(GeoType geoType) {
+    private static AbstractBlock.Properties getGeneralStoneProp(IGeoType geoType) {
         return AbstractBlock.Properties.create(Material.ROCK, geoType.getMaterialColor()).sound(SoundType.STONE)
                 .setRequiresTool().harvestTool(ToolType.PICKAXE).harvestLevel(0);
     }
 
-    private static AbstractBlock.Properties getRegolithProp(GeoType geoType) {
+    private static AbstractBlock.Properties getRegolithProp(IGeoType geoType) {
         return AbstractBlock.Properties.create(Material.EARTH, geoType.getMaterialColor()).sound(SoundType.GROUND)
                 .harvestTool(ToolType.PICKAXE).harvestLevel(0).hardnessAndResistance(2.5f);
     }
 
-    private static AbstractBlock.Properties getStoneProp(GeoType geoType) {
-        return getGeneralStoneProp(geoType).hardnessAndResistance((1.5F + geoType.getHardnessAdj()), (6.0F + geoType.getResistAdj()));
+    private static AbstractBlock.Properties getStoneProp(IGeoType geoType) {
+//        return getGeneralStoneProp(geoType).hardnessAndResistance((1.5F + geoType.getHardnessAdj()), (6.0F + geoType.getResistAdj()));
+        return getGeneralStoneProp(geoType).hardnessAndResistance((1.5F + 0), (6.0F + 0)); //TODO
     }
 
     // Loose cobbles are harder to mine than mortared-cobblestone, as they are meant to be a Problem.
     // BUT they can be harvested with bare hands, like a pile of cobbles, potentially lifesaving in a mine collapse!
-    private static AbstractBlock.Properties getCobblesProp(GeoType geoType) {
+    private static AbstractBlock.Properties getCobblesProp(IGeoType geoType) {
         return AbstractBlock.Properties.create(Material.ROCK, geoType.getMaterialColor()).sound(SoundType.STONE)
                 .harvestLevel(0).hardnessAndResistance(5.5F, 7F);
     }
 
-    private static AbstractBlock.Properties getDecorCobbleProp(GeoType geoType) {
+    private static AbstractBlock.Properties getDecorCobbleProp(IGeoType geoType) {
         return getGeneralStoneProp(geoType).hardnessAndResistance(2.0F, 6.0F);
     }
 
-    private static AbstractBlock.Properties getBrickPolishedStoneProp(GeoType geoType) {
+    private static AbstractBlock.Properties getBrickPolishedStoneProp(IGeoType geoType) {
         return getGeneralStoneProp(geoType).hardnessAndResistance(1.5F, 6.0F);
     }
 

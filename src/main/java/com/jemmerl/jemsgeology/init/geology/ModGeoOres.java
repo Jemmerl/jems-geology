@@ -1,12 +1,11 @@
 package com.jemmerl.jemsgeology.init.geology;
 
 import com.jemmerl.jemsgeology.JemsGeology;
-import com.jemmerl.jemsgeology.api.GeoOreRegistryAPI;
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoGroup;
-import com.jemmerl.jemsgeology.init.geology.ores.GeoPredicate;
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
-import com.jemmerl.jemsgeology.init.geology.ores.GeoLoot;
-import com.jemmerl.jemsgeology.init.geology.ores.OreType;
+import com.jemmerl.jemsgeology.api.GeoOreAPI;
+import com.jemmerl.jemsgeology.geology.geotypes.GeoGroup;
+import com.jemmerl.jemsgeology.geology.ores.GeoPredicate;
+import com.jemmerl.jemsgeology.geology.ores.GeoLoot;
+import com.jemmerl.jemsgeology.geology.ores.OreType;
 import net.minecraft.item.Items;
 import net.minecraft.loot.ConstantRange;
 import net.minecraft.loot.RandomValueRange;
@@ -117,7 +116,7 @@ public class ModGeoOres {
     ///////////////////////////////////////
 
     private static GeoPredicate buildFlintGeoPredicate() {
-        return new GeoPredicate(EnumSet.of(GeoGroup.REGOLITH, GeoGroup.SEDIMENTARY), EnumSet.noneOf(GeoType.class), false);
+        return new GeoPredicate(EnumSet.of(GeoGroup.REGOLITH, GeoGroup.SEDIMENTARY), Collections.emptySet(), false);
     }
 
     //////////////////////////////////////
@@ -126,7 +125,7 @@ public class ModGeoOres {
 
     private static OreType registerOreType(OreType oreType) {
         REGISTERED.add(oreType);
-        GeoOreRegistryAPI.registerOreType(oreType);
+        GeoOreAPI.registerOreType(oreType);
         return oreType;
     }
 

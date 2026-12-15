@@ -1,16 +1,11 @@
 package com.jemmerl.jemsgeology.world.geobuilding.georegions.regions;
 
-import com.jemmerl.jemsgeology.init.NoiseInit;
-import com.jemmerl.jemsgeology.init.geology.geotypes.GeoType;
 import com.jemmerl.jemsgeology.util.UtilMethods;
-import com.jemmerl.jemsgeology.world.geobuilding.Metamorphism;
 import com.jemmerl.jemsgeology.world.geobuilding.UnbakedGeo;
 import com.jemmerl.jemsgeology.world.geobuilding.georegions.noise.BasementRegionNoise;
 import com.jemmerl.jemsgeology.world.geobuilding.georegions.noise.InstStrataNoise;
-import net.minecraft.util.math.BlockPos;
 
 import java.util.Random;
-import java.util.function.Function;
 
 // Rocks subjected to orogenic style metamorphism. Basically a modified AgedStrataRegion
 public class OrogenicBasementRegion extends AbstractBasementRegion {

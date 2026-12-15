@@ -1,8 +1,8 @@
 package com.jemmerl.jemsgeology.capabilities.world.deposit;
 
-import com.jemmerl.jemsgeology.api.GeoOreRegistryAPI;
-import com.jemmerl.jemsgeology.init.geology.ores.OreGrade;
-import com.jemmerl.jemsgeology.init.geology.ores.OreType;
+import com.jemmerl.jemsgeology.api.GeoOreAPI;
+import com.jemmerl.jemsgeology.geology.ores.OreGrade;
+import com.jemmerl.jemsgeology.geology.ores.OreType;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.nbt.INBT;
 import net.minecraft.nbt.ListNBT;
@@ -136,7 +136,7 @@ public class DepositCapability implements IDepositCap {
                 pending.forEach(e -> {
                     CompoundNBT compoundNBT = (CompoundNBT) e;
                     BlockPos pos = deSerializeBlockPos(compoundNBT.getString("pos"));
-                    OreType ore = GeoOreRegistryAPI.fromString(compoundNBT.getString("ore"));
+                    OreType ore = GeoOreAPI.fromString(compoundNBT.getString("ore"));
                     OreGrade oreGrade = OreGrade.valueOf(compoundNBT.getString("grade"));
                     String name = (compoundNBT.getString("name"));
                     if (compoundNBT.getBoolean("delayed")) {
@@ -237,7 +237,7 @@ public class DepositCapability implements IDepositCap {
                 String grade = tag.getCompound("grade").toString();
                 boolean delayed = tag.getBoolean("delayed");
                 String name = tag.getCompound("name").toString();
-                return new PendingBlock(pos, GeoOreRegistryAPI.fromString(ore), OreGrade.valueOf(grade), delayed, name);
+                return new PendingBlock(pos, GeoOreAPI.fromString(ore), OreGrade.valueOf(grade), delayed, name);
             }
             return null;
         }
