@@ -16,9 +16,15 @@ public enum GeoEnum implements IGeoType {
     // Empty -- NOTE: Defaults to Gray Rhyolite when applied to world
     EMPTY(GeoGroup.EMPTY, ModGeoProperties.EMPTY),
 
+    // Sedimentary
+    LATERITE(GeoGroup.SEDIMENTARY, ModGeoProperties.LATERITE),
+
     // Extrusive Igneous
     GRAY_RHYOLITE(GeoGroup.IGN_EXTRUSIVE, ModGeoProperties.GRAY_RHYOLITE),
-    BASALT(GeoGroup.IGN_EXTRUSIVE, ModGeoProperties.BASALT);
+    BASALT(GeoGroup.IGN_EXTRUSIVE, ModGeoProperties.BASALT),
+
+    // Regolith
+    OXISOL(GeoGroup.REGO_SOIL, ModGeoProperties.OXISOL);
 
     private final GeoGroup geoGroup;
     private final GeoProp geoProp;

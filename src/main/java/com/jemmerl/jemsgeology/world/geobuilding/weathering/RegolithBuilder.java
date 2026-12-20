@@ -41,7 +41,7 @@ public class RegolithBuilder {
 
 
 
-    public static WeatheringWrapper getWeathering(ISeedReader world, BlockPos pos) {
+    public static Pair<WeatheringWrapper, Integer> getWeathering(ISeedReader world, BlockPos pos) {
         return getWeathering(world, pos.getX(), pos.getZ());
     }
 
@@ -52,7 +52,7 @@ public class RegolithBuilder {
     //  (or resistance to the specific weathering, in the case of carbonates like limestone in arid regions)
     // The chem to phys weathering ratio is used to decide the specific weathering cases above!
     // The basic average is 16 potential per block.
-    public static WeatheringWrapper getWeathering(ISeedReader world, int x, int z) {
+    public static Pair<WeatheringWrapper, Integer> getWeathering(ISeedReader world, int x, int z) {
         Pair<Float, Float> climateCond = WeatheringConditionProvider.getAvgClimate(world, x, z);
         float colTemp = climateCond.first;
         float colRain = climateCond.second;
@@ -64,7 +64,7 @@ public class RegolithBuilder {
 
         // TODO NEED SLOPES AND STUFF
 
-        return new WeatheringWrapper((colTemp*colRain*1.5f), potential);
+        return new Pair<>(new WeatheringWrapper((colTemp*colRain*1.5f), WeatheringClimateType.get(colTemp, colRain)), potential);
     }
 
 
@@ -88,6 +88,7 @@ public class RegolithBuilder {
     //
     //  random age (how developed the weathering is). creates the baseline that is modified by the rest.
 
+    //TODO make this bi-modal. Big noise pluss small noise
     public static void initNoise(long seed) {
         regolithDepthNoise = new FastNoiseLite(((int)seed) + 436102);
         regolithDepthNoise.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S);

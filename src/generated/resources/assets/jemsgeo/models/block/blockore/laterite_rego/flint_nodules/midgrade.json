@@ -1,8 +1,0 @@
-{
-  "parent": "jemsgeo:block/stone_ore_parent",
-  "textures": {
-    "all": "jemsgeo:block/laterite_rego",
-    "particle": "jemsgeo:block/laterite_rego",
-    "overlay": "jemsgeo:block/ore/flint_nodules"
-  }
-}

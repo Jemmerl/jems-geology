@@ -143,7 +143,7 @@ public class ModBlocks {
     // TODO needs to be more dynamic if I ever want GeoTypes to be API'd as well.
     // Build the correct detritus block given its geology type
     private static <T extends Block>Supplier<T> buildRegolithBlock(IGeoType geoType, OreType oreType, OreGrade oreGrade) {
-        if (geoType.equals(ModGeoTypes.DIRT) || geoType.equals(ModGeoTypes.COARSE_DIRT) || geoType.equals(ModGeoTypes.LATERITE)) {
+        if (geoType.equals(ModGeoTypes.DIRT) || geoType.equals(ModGeoTypes.COARSE_DIRT)) {
             return () -> (T) new BaseGeoBlock(DIRT_PROP, geoType, oreType, oreGrade);
         } else if (geoType.equals(ModGeoTypes.CLAY)) {
             return () -> (T) new BaseGeoBlock(CLAY_PROP, geoType, oreType, oreGrade);
@@ -151,6 +151,8 @@ public class ModBlocks {
             return () -> (T) new FallingBaseGeoBlock(SAND_PROP, geoType, oreType, oreGrade);
         } else if (geoType.equals(ModGeoTypes.GRAVEL)) {
             return () -> (T) new FallingBaseGeoBlock(GRAVEL_PROP, geoType, oreType, oreGrade);
+        } else if (geoType.equals(GeoEnum.OXISOL)) {
+            return () -> (T) new OxisolGeoBlock(GRAVEL_PROP, geoType, oreType, oreGrade);
         }
         JemsGeology.LOGGER.error("Missing regolith block: {} registration case!", geoType.getName());
         return null;

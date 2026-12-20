@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "jemsgeo:block/oxisol_rego",
+    "up": "jemsgeo:block/oxisol_rego",
+    "down": "jemsgeo:block/oxisol_rego",
+    "north": "jemsgeo:block/oxisol_rego",
+    "south": "jemsgeo:block/oxisol_rego",
+    "east": "jemsgeo:block/oxisol_rego",
+    "west": "jemsgeo:block/oxisol_rego"
+  }
+}

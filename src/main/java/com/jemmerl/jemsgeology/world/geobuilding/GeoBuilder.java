@@ -9,6 +9,7 @@ import com.jemmerl.jemsgeology.capabilities.world.deposit.IDepositCap;
 import com.jemmerl.jemsgeology.init.geology.ModGeoTypes;
 import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
 import com.jemmerl.jemsgeology.geology.geotypes.props.GeoProp;
+import com.jemmerl.jemsgeology.util.Pair;
 import com.jemmerl.jemsgeology.world.geobuilding.georegions.BasementGenerator;
 import com.jemmerl.jemsgeology.world.geobuilding.weathering.RegolithBuilder;
 import com.jemmerl.jemsgeology.world.geobuilding.weathering.WeatheringWrapper;
@@ -174,15 +175,20 @@ public class GeoBuilder {
                 int adjZ = cornerPos.getZ()+z;
                 int surfaceHeight = world.getHeight(Heightmap.Type.OCEAN_FLOOR_WG, adjX, adjZ);
 
-                WeatheringWrapper weathering = RegolithBuilder.getWeathering(world, adjX, adjZ);
-                if (weathering.potential <= 0) break;
+                Pair<WeatheringWrapper, Integer> weatheringData = RegolithBuilder.getWeathering(world, adjX, adjZ);
+
+                WeatheringWrapper weathering = weatheringData.first;
+                int currPotential = weatheringData.second;
+                float initPotential = currPotential;
+                if (currPotential <= 0) break;
 
                 for (int y = surfaceHeight; y > 0; y--) {
                     IGeoType currGeoType = wrapperArray[x][z][y].getGeoType();
                     GeoProp currGeoProp = currGeoType.getGeoProp();
-                    weathering.potential -= currGeoProp.getWeatherResist();
+                    currPotential -= currGeoProp.getWeatherResist();
+                    weathering.potentPercent = currPotential / initPotential;
                     wrapperArray[x][z][y].setGeoType(currGeoProp.getWeatherFunct().apply(weathering, currGeoType));
-                    if (weathering.potential <= 0) break;
+                    if (currPotential <= 0) break;
                 }
             }
         }

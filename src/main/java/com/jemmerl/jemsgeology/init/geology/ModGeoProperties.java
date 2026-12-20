@@ -39,6 +39,7 @@ public class ModGeoProperties {
     public static final GeoProp SUB$BITUMINOUS_COAL = new GeoProp(HardGroup.SOFT, MaterialColor.STONE, new GeoLoot(RandomValueRange.of(2,4), ModItems.SUBBITUMINOUS_COAL_ORE), GENERIC_RES(), ModWeatheringFuncts.GENERIC_WEATHERING);
     public static final GeoProp BITUMINOUS_COAL = new GeoProp(HardGroup.SOFT, MaterialColor.STONE, new GeoLoot(RandomValueRange.of(3,5), ModItems.BITUMINOUS_COAL_ORE), GENERIC_RES(), ModWeatheringFuncts.GENERIC_WEATHERING);
     public static final GeoProp ANTHRACITE_COAL = new GeoProp(HardGroup.SOFT, MaterialColor.STONE, new GeoLoot(RandomValueRange.of(3,5), ModItems.ANTHRACITE_COAL_ORE), GENERIC_RES(), ModWeatheringFuncts.GENERIC_WEATHERING);
+    public static final GeoProp LATERITE = new GeoProp(HardGroup.HARD, MaterialColor.DIRT, META_RES(), ModWeatheringFuncts.GENERIC_WEATHERING);
 
     // Hydrothermal
     public static final GeoProp QUARTZ = new GeoProp(HardGroup.HARD, MaterialColor.QUARTZ, META_RES(), ModWeatheringFuncts.GENERIC_WEATHERING);
@@ -97,7 +98,7 @@ public class ModGeoProperties {
             new GeoLoot(ConstantRange.of(1), Blocks.COARSE_DIRT::asItem), META_RES(), ModWeatheringFuncts.GENERIC_WEATHERING);
     public static final GeoProp CLAY = new GeoProp(HardGroup.FRAGILE, MaterialColor.DIRT,
             new GeoLoot(ConstantRange.of(1), Blocks.CLAY::asItem), META_RES(), ModWeatheringFuncts.GENERIC_WEATHERING);
-    public static final GeoProp LATERITE = new GeoProp(HardGroup.HARD, MaterialColor.DIRT, META_RES(), ModWeatheringFuncts.GENERIC_WEATHERING);
+    public static final GeoProp OXISOL = new GeoProp(HardGroup.FRAGILE, MaterialColor.DIRT, META_RES(), ModWeatheringFuncts.GENERIC_WEATHERING);
 
     // Falling Regolith
     public static final GeoProp SAND = new GeoProp(HardGroup.FRAGILE, MaterialColor.SAND,

@@ -11,12 +11,13 @@ public class WeatheringWrapper {
 
     ////////////////// use ratio and total potential you moron it works perfectly and is the best solution you dingus
 
-    public float chem2physRatio;
-    public int potential; // Available strength for weathering - represents physical weathering bolstered by chemical
+    public final float chem2physRatio;
+    public float potentPercent = 1f; // Remaining % strength for weathering - represents physical weathering bolstered by chemical
+    public final WeatheringClimateType climateType;
 
-    public WeatheringWrapper(float ratio, int potential) {
-        this.chem2physRatio = ratio;
-        this.potential = potential;
+    public WeatheringWrapper(float chem2physRatio, WeatheringClimateType climateType) {
+        this.chem2physRatio = chem2physRatio;
+        this.climateType = climateType;
     }
 
     // Various clay minerals as ore in saprolite/soil? Myabe have a general "clay" sediment, with purer clays as ores.

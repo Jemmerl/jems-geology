@@ -1,7 +1,7 @@
 {
   "type": "minecraft:stonecutting",
   "ingredient": {
-    "item": "jemsgeo:laterite_rego"
+    "item": "jemsgeo:laterite_stone"
   },
   "result": "jemsgeo:polished_laterite_stone",
   "count": 1

@@ -1,8 +1,10 @@
 package com.jemmerl.jemsgeology.blocks;
 
 import com.jemmerl.jemsgeology.geology.geotypes.GeoType;
+import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
 import com.jemmerl.jemsgeology.geology.ores.OreGrade;
 import com.jemmerl.jemsgeology.geology.ores.OreType;
+import com.jemmerl.jemsgeology.init.ModBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.util.math.BlockPos;
@@ -44,5 +46,10 @@ public class FracturedGeoBlock extends Block implements IGeoBlock {
     @Override
     public void randomTick(BlockState state, ServerWorld worldIn, BlockPos pos, Random random) {
         super.randomTick(state, worldIn, pos, random);
+    }
+
+    @Override
+    public BlockState swapGeoBlock(IGeoType target) {
+        return ModBlocks.GEO_BLOCKS.get(target).getBaseState();
     }
 }

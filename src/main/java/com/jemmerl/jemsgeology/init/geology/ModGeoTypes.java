@@ -39,17 +39,19 @@ public class ModGeoTypes {
     public static final IGeoType SUBBITUMINOUS_COAL = makeGeoType("sub-bituminous_coal", GeoGroup.SEDIMENTARY, ModGeoProperties.SUB$BITUMINOUS_COAL);
     public static final IGeoType BITUMINOUS_COAL = makeGeoType("bituminous_coal", GeoGroup.SEDIMENTARY, ModGeoProperties.BITUMINOUS_COAL);
     public static final IGeoType ANTHRACITE_COAL = makeGeoType("anthracite_coal", GeoGroup.SEDIMENTARY, ModGeoProperties.ANTHRACITE_COAL);
+    /*LATERITE ENUM*/
+
 //
 //    // Hydrothermal
     public static final IGeoType QUARTZ = makeGeoType("quartz", GeoGroup.HYDROTHERMAL, ModGeoProperties.QUARTZ);
 //
 //    // Extrusive Igneous
-    /*GREY_RHYOLITE*/ // TODO gray rhyolite will be the "minecraft stone" analog, used in structure block replacements
+    /*GREY_RHYOLITE ENUM*/ // TODO gray rhyolite will be the "minecraft stone" analog, used in structure block replacements
     public static final IGeoType PINK_RHYOLITE = makeGeoType("pink_rhyolite", GeoGroup.IGN_EXTRUSIVE, ModGeoProperties.PINK_RHYOLITE);
     public static final IGeoType DACITE = makeGeoType("dacite", GeoGroup.IGN_EXTRUSIVE, ModGeoProperties.DACITE);
     public static final IGeoType ANDESITE = makeGeoType("andesite", GeoGroup.IGN_EXTRUSIVE, ModGeoProperties.ANDESITE);
     public static final IGeoType TRACHYTE = makeGeoType("trachyte", GeoGroup.IGN_EXTRUSIVE, ModGeoProperties.TRACHYTE);
-    /*BASALT*/
+    /*BASALT ENUM*/
     public static final IGeoType SCORIA = makeGeoType("scoria", GeoGroup.IGN_EJECTA, ModGeoProperties.SCORIA);
     public static final IGeoType RHYOLITIC_TUFF = makeGeoType("rhyolitic_tuff", GeoGroup.IGN_EJECTA, ModGeoProperties.RHYOLITIC_TUFF);
     public static final IGeoType TRACHYTIC_TUFF = makeGeoType("trachytic_tuff", GeoGroup.IGN_EJECTA, ModGeoProperties.TRACHYTIC_TUFF);
@@ -102,7 +104,7 @@ public class ModGeoTypes {
     public static final IGeoType DIRT = makeGeoType("dirt", GeoGroup.REGO_SOIL, ModGeoProperties.DIRT);
     public static final IGeoType COARSE_DIRT = makeGeoType("coarse_dirt", GeoGroup.REGO_SOIL, ModGeoProperties.COARSE_DIRT);
     public static final IGeoType CLAY = makeGeoType("clay", GeoGroup.REGO_CLAY, ModGeoProperties.CLAY);
-    public static final IGeoType LATERITE = makeGeoType("laterite", GeoGroup.REGO_SOIL, ModGeoProperties.LATERITE);
+    /*OXISOL ENUM*/
 //
 //    // Falling Regolith
     public static final IGeoType SAND = makeGeoType("sand", GeoGroup.REGO_SANDY, ModGeoProperties.SAND);

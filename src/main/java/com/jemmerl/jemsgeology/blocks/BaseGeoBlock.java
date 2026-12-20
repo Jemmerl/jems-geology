@@ -3,8 +3,10 @@ package com.jemmerl.jemsgeology.blocks;
 import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
 import com.jemmerl.jemsgeology.geology.ores.OreGrade;
 import com.jemmerl.jemsgeology.geology.ores.OreType;
+import com.jemmerl.jemsgeology.init.ModBlocks;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockState;
 
 public class BaseGeoBlock extends Block implements IGeoBlock {
 
@@ -34,4 +36,8 @@ public class BaseGeoBlock extends Block implements IGeoBlock {
         return oreGrade;
     }
 
+    @Override
+    public BlockState swapGeoBlock(IGeoType target) {
+        return ModBlocks.GEO_BLOCKS.get(target).getOreVariant(oreType, oreGrade).getDefaultState();
+    }
 }
