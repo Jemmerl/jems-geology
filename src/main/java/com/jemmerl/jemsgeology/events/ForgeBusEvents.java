@@ -1,14 +1,18 @@
 package com.jemmerl.jemsgeology.events;
 
 import com.jemmerl.jemsgeology.JemsGeology;
+import com.jemmerl.jemsgeology.capabilities.CapabilityUtils;
 import com.jemmerl.jemsgeology.capabilities.world.watertable.IWaterTableCap;
 import com.jemmerl.jemsgeology.capabilities.world.watertable.WaterTableCapability;
 import net.minecraft.util.math.ChunkPos;
+import net.minecraft.world.World;
+import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 import javax.annotation.Nonnull;
+import java.util.Optional;
 
 @Mod.EventBusSubscriber(modid = JemsGeology.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ForgeBusEvents {
@@ -18,24 +22,30 @@ public class ForgeBusEvents {
         //TODO TEMP to disable
         if (true) return;
 
-        if (event.side.isClient()) return;
+        World world = event.world;
+        if (event.side.isClient() || !(world instanceof ServerWorld)) return;
 
-        if (event.world.getDimensionKey().getLocation().toString().equals("minecraft:overworld") && (event.phase == TickEvent.Phase.END)) {
+        if (world.getDimensionKey().getLocation().toString().equals("minecraft:overworld") && (event.phase == TickEvent.Phase.END)) {
             // Every 2.5 minutes
-            if ((event.world.getGameTime() % 600) == 0) {
+            if ((world.getGameTime() % 600) == 0) {
                 long TS = System.currentTimeMillis();
-                IWaterTableCap cap = event.world.getCapability(WaterTableCapability.WATER_TABLE_CAPABILITY)
-                        .orElseThrow(() -> new RuntimeException("JemsGeo Water Table capability is null in \"updateWTDelta\" tick event..."));
 
-                cap.updateWTMap(event.world);
+                Optional<IWaterTableCap> optionalWTCap = CapabilityUtils.getWorldWTCap((ServerWorld) world);
+                if (!optionalWTCap.isPresent()) {
+                    JemsGeology.LOGGER.error("JemsGeo Water Table capability is null in \"updateWTDelta\" tick event...");
+                    return;
+                }
+                IWaterTableCap wtCap = optionalWTCap.get();
+
+                wtCap.updateWTMap(world);
                 long TE = System.currentTimeMillis();
                 System.out.println("Ran for: " + (TE-TS) + " ms");
 
-                if (event.world.getGameTime() > 0) {
-                    cap.reqPumpWater(new ChunkPos(0, 0), event.world, 40, true);
-//                    cap.reqPumpWater(new ChunkPos(2, 0), event.world, 10, false);
-//                    cap.reqPumpWater(new ChunkPos(0, 0), event.world, 13, false);
-//                    cap.reqPumpWater(new ChunkPos(-2, -1), event.world, 10, false);
+                if (world.getGameTime() > 0) {
+                    wtCap.reqPumpWater(new ChunkPos(0, 0), world, 40, true);
+//                    cap.reqPumpWater(new ChunkPos(2, 0), world, 10, false);
+//                    cap.reqPumpWater(new ChunkPos(0, 0), world, 13, false);
+//                    cap.reqPumpWater(new ChunkPos(-2, -1), world, 10, false);
                 }
             }
         }

@@ -1,10 +1,17 @@
 package com.jemmerl.jemsgeology.world.geobuilding.weathering;
 
+import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
+import com.jemmerl.jemsgeology.geology.geotypes.props.GeoProp;
 import com.jemmerl.jemsgeology.util.Pair;
 import com.jemmerl.jemsgeology.util.noise.FastNoiseLite;
+import com.jemmerl.jemsgeology.world.geobuilding.UnbakedGeo;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.IBiomeReader;
 import net.minecraft.world.ISeedReader;
+import net.minecraft.world.gen.Heightmap;
+
+import java.util.Random;
 
 // use potential to get depth, then apply soil gradient map over the resulting depth. two passes, unfortunately
 
@@ -38,10 +45,55 @@ public class RegolithBuilder {
     private static final int BASE_C = 3; // parent material, poorly weathered rocky regolith
     private static final int TOTAL_REGOLITH_DEPTH = BASE_A + BASE_B + BASE_C;
 
+    // TODO the climate stuff is chunk based, try to separate and cache for the entire run? dont need to recalc
+    //  biomes every column, tho potential will need to be
+    public static void buildRegolith(UnbakedGeo[][][] wrapperArray, IBiomeReader world, BlockPos cornerPos, Random rand) {
+        for (int x = 0; x < wrapperArray.length; x++) {
+            for (int z = 0; z < wrapperArray[0].length; z++) {
+                int adjX = cornerPos.getX()+x;
+                int adjZ = cornerPos.getZ()+z;
+                int surfaceHeight = world.getHeight(Heightmap.Type.OCEAN_FLOOR_WG, adjX, adjZ);
+
+                ChunkPos cPos = new ChunkPos(new BlockPos(adjX, 0, adjZ));
+                boolean FLAG = (adjX == 0) && (adjZ == 0) && (cPos.x%10 == 0) && (cPos.z%10 == 0);
+
+                WeatheringWrapper weatheringWrapper = RegolithBuilder.getWeathering(world, adjX, adjZ);
+
+                //each biome weathering type is recored for the 5x5 sample and put into a weighted map
+                // for each block, sample at random to pick the graient?
+                // not perfect, will needd redone, but a good start
+
+                // Use potential and a target depth (assumess all blocks are 16 potential)
+                // calculate depth% based on target blocks, no longer potential%
+                // if softer blocks cause deeper than target, keep depth% at 0%  (or 100% if flip definition)
 
 
+                int currPotential = weatheringWrapper.potential;
+                if (currPotential <= 0) break;
+                ///tp Dev -2661 80 -2126
 
-    public static Pair<WeatheringWrapper, Integer> getWeathering(ISeedReader world, BlockPos pos) {
+                for (int y = surfaceHeight; y > 0; y--) {
+                    IGeoType currGeoType = wrapperArray[x][z][y].getGeoType();
+                    GeoProp currGeoProp = currGeoType.getGeoProp();
+                    currPotential -= currGeoProp.getWeatherResist(); //TODO pass climate info for stones like limestone
+                    weatheringWrapper.potentPercent = Math.max((1f - ((surfaceHeight-y) / weatheringWrapper.blockDepth)), 0f);
+
+                    WeatheringClimateType type = weatheringWrapper.weightedClimates.pickRandom(rand); //remove debug
+                    weatheringWrapper.chem2physRatio = type.getRegoType(weatheringWrapper.potentPercent);
+
+                    if (FLAG) System.out.println("Y: " + y + ", Potent%: " + weatheringWrapper.potentPercent +
+                            ", Climate: " + type.toString() + ", ratio: " + weatheringWrapper.chem2physRatio);
+
+                    wrapperArray[x][z][y].setGeoType(currGeoProp.getWeatherFunct().apply(weatheringWrapper, currGeoType));
+                    if (currPotential <= 0) break;
+                }
+            }
+        }
+
+    }
+
+
+    public static WeatheringWrapper getWeathering(ISeedReader world, BlockPos pos) {
         return getWeathering(world, pos.getX(), pos.getZ());
     }
 
@@ -52,41 +104,20 @@ public class RegolithBuilder {
     //  (or resistance to the specific weathering, in the case of carbonates like limestone in arid regions)
     // The chem to phys weathering ratio is used to decide the specific weathering cases above!
     // The basic average is 16 potential per block.
-    public static Pair<WeatheringWrapper, Integer> getWeathering(ISeedReader world, int x, int z) {
-        Pair<Float, Float> climateCond = WeatheringConditionProvider.getAvgClimate(world, x, z);
-        float colTemp = climateCond.first;
-        float colRain = climateCond.second;
+    public static WeatheringWrapper getWeathering(IBiomeReader world, int x, int z) {
+        RawWeatheringWrapper rWW = EnvironmentConditionProvider.getAvgClimate(world, x, z);
 
-        float chem = 1.4f-1.3f/(1+(float)Math.pow(2,(5*colRain-3.5f))); // Based on RAINFALL
-        float phys = 0.8f/(1+(float)Math.pow(2,(-100f*colTemp+60)))+0.2f; // Based on TEMPERATURE
-        float avgBlockDepth = (float) Math.ceil(50*phys*chem*(chem/(chem+0.01))*phys) + 2f;
+        float chem = 1.4f-1.3f/(1+(float)Math.pow(2,(5*rWW.rain-3.5f))); // Based on RAINFALL
+        float phys = 0.8f/(1+(float)Math.pow(2,(-100f*rWW.temp+60)))+0.2f; // Based on TEMPERATURE
+        float avgBlockDepth = (float) Math.ceil(50*phys*chem*(rWW.rain/(rWW.rain+0.01))*rWW.temp) + 2f;
+
         int potential = Math.round(16*(avgBlockDepth + 3f * regolithDepthNoise.GetNoise(x, z)));
 
         // TODO NEED SLOPES AND STUFF
 
-        return new Pair<>(new WeatheringWrapper((colTemp*colRain*1.5f), WeatheringClimateType.get(colTemp, colRain)), potential);
+        return rWW.bake(avgBlockDepth, potential);
     }
 
-
-
-    //TODO make weathring also base on a weathering type (chemical, mechanical, etc)
-    // maybe return a set of all the type:potential's that get consumed at the same ratio...
-
-
-
-
-    // if above regolith depth, then apply regolith map
-    // regolith map scales with the depth.
-    // e.g. 1 dirt - 1 gravel - 1 stone @3 depth > 3 d - 3 g - 3 s @ 9 depth
-
-    // regolith depth scales with...
-    //  rainfall
-    //  temperature?
-    //      (this combined is used to determine climate, for specific things like duricrust or laterite)
-    //  slope
-    //
-    //
-    //  random age (how developed the weathering is). creates the baseline that is modified by the rest.
 
     //TODO make this bi-modal. Big noise pluss small noise
     public static void initNoise(long seed) {

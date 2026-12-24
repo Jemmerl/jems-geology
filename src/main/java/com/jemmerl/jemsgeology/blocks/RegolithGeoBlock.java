@@ -9,4 +9,6 @@ public class RegolithGeoBlock extends BaseGeoBlock {
     public RegolithGeoBlock(Properties properties, IGeoType geoType, OreType oreType, OreGrade oreGrade) {
         super(properties, geoType, oreType, oreGrade);
     }
+
+    // TODO have a map of ore types to hardness modifiers, used for calcrete, etc
 }

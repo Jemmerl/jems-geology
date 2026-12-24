@@ -1,5 +1,7 @@
 package com.jemmerl.jemsgeology.world.geobuilding;
 
+import com.jemmerl.jemsgeology.JemsGeology;
+import com.jemmerl.jemsgeology.capabilities.CapabilityUtils;
 import com.jemmerl.jemsgeology.capabilities.world.chunkgenned.IChunkGennedCap;
 import com.jemmerl.jemsgeology.capabilities.world.watertable.IWaterTableCap;
 import com.jemmerl.jemsgeology.capabilities.world.watertable.WaterTableCapability;
@@ -12,12 +14,15 @@ import com.jemmerl.jemsgeology.geology.geotypes.props.GeoProp;
 import com.jemmerl.jemsgeology.util.Pair;
 import com.jemmerl.jemsgeology.world.geobuilding.georegions.BasementGenerator;
 import com.jemmerl.jemsgeology.world.geobuilding.weathering.RegolithBuilder;
+import com.jemmerl.jemsgeology.world.geobuilding.weathering.WeatheringClimateType;
 import com.jemmerl.jemsgeology.world.geobuilding.weathering.WeatheringWrapper;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.ISeedReader;
 import net.minecraft.world.gen.Heightmap;
+import net.minecraft.world.server.ServerWorld;
 
+import java.util.Optional;
 import java.util.Random;
 
 public class GeoBuilder {
@@ -61,6 +66,7 @@ public class GeoBuilder {
                 .orElseThrow(() -> new RuntimeException("JemsGeo deposit capability is null in \"GeoBuilder\" feature..."));
         this.cgCap = world.getWorld().getCapability(ChunkGennedCapability.CHUNK_GENNED_CAPABILITY)
                 .orElseThrow(() -> new RuntimeException("JemsGeo chunk gen capability is null in \"GeoBuilder\" feature..."));
+        // TODO maybe do not replace with caputil version, this may be more concise and practical
         this.wtCap = world.getWorld().getCapability(WaterTableCapability.WATER_TABLE_CAPABILITY)
                 .orElseThrow(() -> new RuntimeException("JemsGeo water table capability is null in \"GeoBuilder\" feature..."));
     }
@@ -168,32 +174,9 @@ public class GeoBuilder {
 
 
 
+
     private void applyRegolith() {
-        for (int x = 0; x < wrapperArray.length; x++) {
-            for (int z = 0; z < wrapperArray[0].length; z++) {
-                int adjX = cornerPos.getX()+x;
-                int adjZ = cornerPos.getZ()+z;
-                int surfaceHeight = world.getHeight(Heightmap.Type.OCEAN_FLOOR_WG, adjX, adjZ);
-
-                Pair<WeatheringWrapper, Integer> weatheringData = RegolithBuilder.getWeathering(world, adjX, adjZ);
-
-                WeatheringWrapper weathering = weatheringData.first;
-                int currPotential = weatheringData.second;
-                float initPotential = currPotential;
-                if (currPotential <= 0) break;
-
-                for (int y = surfaceHeight; y > 0; y--) {
-                    IGeoType currGeoType = wrapperArray[x][z][y].getGeoType();
-                    GeoProp currGeoProp = currGeoType.getGeoProp();
-                    currPotential -= currGeoProp.getWeatherResist();
-                    weathering.potentPercent = currPotential / initPotential;
-                    wrapperArray[x][z][y].setGeoType(currGeoProp.getWeatherFunct().apply(weathering, currGeoType));
-                    if (currPotential <= 0) break;
-                }
-            }
-        }
-
-
+        RegolithBuilder.buildRegolith(wrapperArray, world, cornerPos, rand);
     }
 
 

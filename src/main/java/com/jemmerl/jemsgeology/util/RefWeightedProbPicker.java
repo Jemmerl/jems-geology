@@ -15,7 +15,9 @@ public class RefWeightedProbPicker<K> {
     
     public RefWeightedProbPicker(Map<K, Integer> probMap, K defaultReturn) {
         WEIGHTED_PROB_MAP = new Reference2IntOpenHashMap<>();
-        WEIGHTED_PROB_MAP.putAll(probMap);
+        probMap.forEach((k, prob) -> {
+            if (prob > 0) WEIGHTED_PROB_MAP.put(k, (int)prob);
+        });
         weightTot = WEIGHTED_PROB_MAP.values().stream().mapToInt(Integer::intValue).sum();
         this.defaultReturn = defaultReturn;
     }

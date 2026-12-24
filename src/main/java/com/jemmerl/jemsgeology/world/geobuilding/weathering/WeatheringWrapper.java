@@ -1,23 +1,33 @@
 package com.jemmerl.jemsgeology.world.geobuilding.weathering;
 
+import com.jemmerl.jemsgeology.util.RefWeightedProbPicker;
 import net.minecraft.util.math.BlockPos;
 
 public class WeatheringWrapper {
 
-    // !!! physical weathering allows chemical weathering to be more effective, and vice verse
 
 // eg. limestone weathers slower in arid regions, but sandstone weathers faster due to being weak to
     // so, functions need to reflect that somehow
 
     ////////////////// use ratio and total potential you moron it works perfectly and is the best solution you dingus
 
-    public final float chem2physRatio;
+    public float chem2physRatio;
     public float potentPercent = 1f; // Remaining % strength for weathering - represents physical weathering bolstered by chemical
-    public final WeatheringClimateType climateType;
+//    public final WeatheringClimateType climateType;
+    public final RefWeightedProbPicker<WeatheringClimateType> weightedClimates;
+    public final float blockDepth;
+    public int potential;
 
-    public WeatheringWrapper(float chem2physRatio, WeatheringClimateType climateType) {
-        this.chem2physRatio = chem2physRatio;
-        this.climateType = climateType;
+//    public WeatheringWrapper(float chem2physRatio, WeatheringClimateType climateType) {
+//        this.chem2physRatio = chem2physRatio;
+//        this.climateType = climateType;
+//    }
+
+    public WeatheringWrapper(float chem2physRatio, RefWeightedProbPicker<WeatheringClimateType> weightedClimates, float blockDepth, int potential) {
+        this.chem2physRatio = chem2physRatio; // TODO is this obsolete? NOT FOR TESTING IT ISNT LFG
+        this.weightedClimates = weightedClimates;
+        this.blockDepth = blockDepth;
+        this.potential = potential;
     }
 
     // Various clay minerals as ore in saprolite/soil? Myabe have a general "clay" sediment, with purer clays as ores.

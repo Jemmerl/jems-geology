@@ -4,6 +4,7 @@ import com.jemmerl.jemsgeology.JemsGeology;
 import com.jemmerl.jemsgeology.capabilities.chunk.chunkheight.ChunkHeightCapability;
 import com.jemmerl.jemsgeology.capabilities.chunk.chunkheight.IChunkHeightCap;
 import com.jemmerl.jemsgeology.util.UtilMethods;
+import com.jemmerl.jemsgeology.world.geobuilding.weathering.EnvironmentConditionProvider;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.nbt.CompoundNBT;
@@ -569,22 +570,10 @@ public class WaterTableCapability implements IWaterTableCap {
             for (int iz = -2; iz <= 2; iz+=2) {
                 Biome biome = world.getBiome(centerPos.add((ix*16), 0, (iz*16)));
                 float gaussKernel = UtilMethods.gaussKernel3[(ix+2)/2][(iz+2)/2];
-                sumAvg += ((getBiomeDownfall(biome) + getBiomeTemp(biome)) * gaussKernel);
+                sumAvg += ((EnvironmentConditionProvider.getBiomeDownfall(biome) + EnvironmentConditionProvider.getBiomeTemp(biome)) * gaussKernel);
             }
         }
         return sumAvg + sumAvg;
-    }
-
-    // 0 for least rainfall, 1 for most --> does not need remapping, vanilla returns 0 to 1
-    // If other mods add biomes that break this pattern, we will have an ISSUE.
-    private float getBiomeDownfall(Biome biome) {
-        return biome.getDownfall();
-    }
-
-    // 0 for lowest temp (-1), 1 for highest (2) --> needs remapping, vanilla returns -1 to 2
-    // If other mods add biomes that break this pattern, we will have an ISSUE.
-    private float getBiomeTemp(Biome biome) {
-        return (biome.getTemperature() + 1) / 3f;
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////

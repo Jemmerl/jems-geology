@@ -1,5 +1,6 @@
 package com.jemmerl.jemsgeology.blocks;
 
+import com.jemmerl.jemsgeology.capabilities.CapabilityUtils;
 import com.jemmerl.jemsgeology.capabilities.world.watertable.IWaterTableCap;
 import com.jemmerl.jemsgeology.capabilities.world.watertable.WaterTableCapability;
 import com.jemmerl.jemsgeology.geology.geotypes.GeoEnum;
@@ -14,6 +15,7 @@ import net.minecraft.world.LightType;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.common.util.LazyOptional;
 
+import java.util.Optional;
 import java.util.Random;
 
 // Represents the oxisols, namely ferralsols ("laterite") and plinthosol
@@ -58,14 +60,15 @@ public class OxisolGeoBlock extends RegolithGeoBlock {
             }
         }
 
-        LazyOptional<IWaterTableCap> lzWt = world.getCapability(WaterTableCapability.WATER_TABLE_CAPABILITY);
-        if (lzWt.isPresent()) {
-            IWaterTableCap wtCap = lzWt.orElseThrow(()
-                    -> new RuntimeException("JemsGeo water table capability is null in " + world.getDimensionKey().getLocation() + " at oxisol WT check..."));
+        Optional<IWaterTableCap> optionalWTCap = CapabilityUtils.getWorldWTCap(world);
+        if (optionalWTCap.isPresent()) {
+            IWaterTableCap wtCap = optionalWTCap.get();
             return (pos.getY() <= wtCap.getWTHeight(pos.getX(), pos.getZ(), world));
         }
+
         return false;
     }
+
 
     private static boolean isWater(BlockState state) {
         return state.getFluidState().isTagged(FluidTags.WATER);

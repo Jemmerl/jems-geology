@@ -1,5 +1,6 @@
 package com.jemmerl.jemsgeology.init;
 
+import com.jemmerl.jemsgeology.capabilities.CapabilityUtils;
 import com.jemmerl.jemsgeology.world.geobuilding.weathering.RegolithBuilder;
 import com.jemmerl.jemsgeology.world.geobuilding.georegions.noise.BasementRegionNoise;
 import com.jemmerl.jemsgeology.world.geobuilding.georegions.noise.BasementStrataRegionNoise;
@@ -15,6 +16,7 @@ public class BuildersInit {
     public static boolean init(long seed) {
         initNoise(seed);
         initBuilderConfigs();
+        CapabilityUtils.initWT_Cache();
         configured = true;
         return true;
     }
