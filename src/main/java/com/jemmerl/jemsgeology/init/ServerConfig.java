@@ -9,6 +9,10 @@ import java.nio.file.Path;
 public class ServerConfig {
     public static ForgeConfigSpec SERVER_SPEC;
 
+    // Interaction Options
+    private static final boolean allowOreTilling = true; // Default true
+    private static final int oreTillingCooldown = 20; // Default 20 ticks
+
     // Stone Property Options
     private static final int stoneHardnessMultiplier = 1;
     private static final int stoneDepthMultiplier = 1;
@@ -33,6 +37,10 @@ public class ServerConfig {
 
 
     //////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    // Interaction Options
+    public static ForgeConfigSpec.BooleanValue ALLOW_ORE_TILL;
+    public static ForgeConfigSpec.IntValue ORE_TILL_COOLDOWN;
 
     // Stone Property Options
     public static ForgeConfigSpec.IntValue STONE_HARD_MULT;
@@ -62,6 +70,18 @@ public class ServerConfig {
 
     static {
         final ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
+
+        //////////////////////////////////
+        //      INTERACTION OPTIONS     //
+        //////////////////////////////////
+
+        builder.push("Gameplay Interaction Options");
+        ALLOW_ORE_TILL = builder.comment("Allow shovels and hoes to till some ores out of regolith? - Default true")
+                .define("allowOreTilling", allowOreTilling);
+        ORE_TILL_COOLDOWN = builder.comment("Tool cooldown time in ticks when tilling ore out of regolith - Default 0 ticks")
+                .defineInRange("oreTillingCooldown", oreTillingCooldown, 0, 100);
+        builder.pop();
+
 
         /////////////////////////////////////
         //      STONE PROPERTY OPTIONS     //

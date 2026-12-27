@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "jemsgeo:eclogite_bricks"
-  },
-  "result": "jemsgeo:eclogite_brick_slab",
-  "count": 2
-}

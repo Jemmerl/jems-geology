@@ -8,6 +8,7 @@ import com.jemmerl.jemsgeology.geology.ores.GeoLoot;
 import com.jemmerl.jemsgeology.world.geobuilding.weathering.WeatheringWrapper;
 import net.minecraft.block.material.MaterialColor;
 
+import java.util.EnumSet;
 import java.util.Locale;
 
 // Contain geotypes used directly in code
@@ -58,6 +59,10 @@ public enum GeoEnum implements IGeoType {
 
     public static IGeoType fromString(String name) {
         return valueOf(name.toUpperCase(Locale.ENGLISH).replace('-', '$'));
+    }
+
+    public static EnumSet<GeoEnum> getNonEmpty() {
+        return EnumSet.complementOf(EnumSet.of(EMPTY));
     }
 
 }

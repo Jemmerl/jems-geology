@@ -72,7 +72,7 @@ public class GeologyFeature extends Feature<NoFeatureConfig> {
                             //todo regolith blending?? select from random nearby for on borders
 
                             chunk.getSections()[y >> 4].setBlockState(x, y & 15, z,
-                                    unbakedGeo.bake(false).getDefaultState(), false);
+                                    unbakedGeo.bake(), false);
                             break;
                         default:
                             JemsGeology.LOGGER.error("Unexpected block replacement condition in stone replacement feature!");

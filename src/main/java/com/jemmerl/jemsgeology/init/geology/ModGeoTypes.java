@@ -8,6 +8,7 @@ import com.jemmerl.jemsgeology.geology.geotypes.props.GeoProp;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class ModGeoTypes {
 
@@ -58,6 +59,9 @@ public class ModGeoTypes {
     public static final IGeoType ANDESITIC_TUFF = makeGeoType("andesitic_tuff", GeoGroup.IGN_EJECTA, ModGeoProperties.ANDESITIC_TUFF);
     public static final IGeoType BASALTIC_TUFF = makeGeoType("basaltic_tuff", GeoGroup.IGN_EJECTA, ModGeoProperties.BASALTIC_TUFF);
     public static final IGeoType ULTRAMAFIC_TUFF = makeGeoType("ultramafic_tuff", GeoGroup.IGN_EJECTA, ModGeoProperties.ULTRAMAFIC_TUFF);
+    // TODO maybe reduce to felsic, mafic, and ultramafic tuff...?
+    //  At least, remove a lot of ores from these? maybe?
+
 //
 //    // Intrusive Igneous
     public static final IGeoType DIORITE = makeGeoType("diorite", GeoGroup.IGN_INTRUSIVE, ModGeoProperties.DIORITE);
@@ -96,15 +100,24 @@ public class ModGeoTypes {
     public static final IGeoType MAFIC_HORNFELS = makeGeoType("mafic_hornfels", GeoGroup.METAMORPHIC, ModGeoProperties.MAFIC_HORNFELS);
     public static final IGeoType METACONGLOMERATE = makeGeoType("metaconglomerate", GeoGroup.METAMORPHIC, ModGeoProperties.METACONGLOMERATE);
     public static final IGeoType GREISEN = makeGeoType("greisen", GeoGroup.METAMORPHIC, ModGeoProperties.GREISEN);
-    public static final IGeoType BLUESCHIST = makeGeoType("blueschist", GeoGroup.METAMORPHIC, ModGeoProperties.BLUESCHIST);
-    public static final IGeoType ECLOGITE = makeGeoType("eclogite", GeoGroup.METAMORPHIC, ModGeoProperties.ECLOGITE);
-//    //todo migmatite!!
+//    public static final IGeoType BLUESCHIST = makeGeoType("blueschist", GeoGroup.METAMORPHIC, ModGeoProperties.BLUESCHIST);
+//    public static final IGeoType ECLOGITE = makeGeoType("eclogite", GeoGroup.METAMORPHIC, ModGeoProperties.ECLOGITE);
+    // migmatite??
+    // TODO not sure if I really want these extreme metamorphics. uncommon and not exciting gameplay wise
+
+
+    // TODO how to handle the topsoils of grassy, podzol, and mycelium?
 //
 //    // Stable Regolith
-    public static final IGeoType DIRT = makeGeoType("dirt", GeoGroup.REGO_SOIL, ModGeoProperties.DIRT);
+    public static final IGeoType LOAM_SOIL = makeGeoType("loam_soil", GeoGroup.REGO_SOIL, ModGeoProperties.DIRT);
+    public static final IGeoType SANDY_SOIL = makeGeoType("sandy_soil", GeoGroup.REGO_SOIL, ModGeoProperties.DIRT);
+    public static final IGeoType CLAYEY_SOIL = makeGeoType("clayey_soil", GeoGroup.REGO_SOIL, ModGeoProperties.DIRT);
+    public static final IGeoType LIMY_SOIL = makeGeoType("limy_soil", GeoGroup.REGO_SOIL, ModGeoProperties.DIRT);
+    public static final IGeoType PEAT = makeGeoType("peat", GeoGroup.REGO_SOIL, ModGeoProperties.DIRT);
     public static final IGeoType COARSE_DIRT = makeGeoType("coarse_dirt", GeoGroup.REGO_SOIL, ModGeoProperties.COARSE_DIRT);
     public static final IGeoType CLAY = makeGeoType("clay", GeoGroup.REGO_CLAY, ModGeoProperties.CLAY);
     /*OXISOL ENUM*/
+
 //
 //    // Falling Regolith
     public static final IGeoType SAND = makeGeoType("sand", GeoGroup.REGO_SANDY, ModGeoProperties.SAND);
@@ -133,8 +146,15 @@ public class ModGeoTypes {
     // Needed because SOMEONE *glares at the entire language of Java* doesn't want to class load when I grab this set.
     // How dare it try to be optimized and stuff. Ugh.
     // Oh, also, it needs to be down here for static init order. UUGH.
-    public static Set<IGeoType> getModOreTypes() {
+    public static Set<IGeoType> getModGeoTypes() {
         return DEFERRED_REGISTRY;
+    }
+
+    // If i eveer EVER find a use for  thi that cant b done with "if (geoType.getGeoGroup().isRegolith()) continue;"
+    // thn thi can stay. otherwise, delete this later
+    @Deprecated
+    public static Set<IGeoType> getModGeoTypesOnlyStone() {
+        return DEFERRED_REGISTRY.stream().filter(igt -> (igt.getGeoGroupType() == GeoGroup.GeoGroupType.STONE)).collect(Collectors.toSet());
     }
 
     public static void init() {}

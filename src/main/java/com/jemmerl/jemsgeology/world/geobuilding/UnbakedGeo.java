@@ -5,7 +5,13 @@ import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
 import com.jemmerl.jemsgeology.geology.ores.OreGrade;
 import com.jemmerl.jemsgeology.geology.ores.OreType;
 import com.jemmerl.jemsgeology.init.ModBlocks;
+import com.jemmerl.jemsgeology.init.geology.ModGeoTypes;
+import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.objects.Reference2ReferenceOpenHashMap;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockState;
+import net.minecraft.block.Blocks;
+import net.minecraftforge.fml.RegistryObject;
 
 public class UnbakedGeo {
     private IGeoType geoType = GeoEnum.EMPTY;
@@ -80,12 +86,14 @@ public class UnbakedGeo {
         return true;
     }
 
-    public Block bake(boolean regolith) {
-        return ModBlocks.GEO_BLOCKS.get((geoType == GeoEnum.EMPTY) ? GeoEnum.GRAY_RHYOLITE : geoType).getOreVariant(oreType, oreGrade);
-//        if (regolith && geoType.hasRegolith()) {
-//            return ModBlocks.GEO_BLOCKS.get(geoType).getRegolithOre(oreType, grade);
-//        } else {
-//            return ModBlocks.GEO_BLOCKS.get(geoType).getBaseOre(oreType, grade);
-//        }
+    private static final Reference2ReferenceOpenHashMap<IGeoType, Block> REGO_MAP = new Reference2ReferenceOpenHashMap<>(
+            new IGeoType[]{ModGeoTypes.LOAM_SOIL, ModGeoTypes.COARSE_DIRT, ModGeoTypes.CLAY, ModGeoTypes.SAND, ModGeoTypes.RED_SAND, ModGeoTypes.GRAVEL},
+            new Block[]{Blocks.DIRT, Blocks.COARSE_DIRT, Blocks.CLAY, Blocks.SAND, Blocks.RED_SAND, Blocks.GRAVEL}
+    );
+
+    public BlockState bake() {
+        if (geoType == GeoEnum.EMPTY) return ModBlocks.GEO_BLOCKS.get(GeoEnum.GRAY_RHYOLITE).getOreVariant(oreType, oreGrade).getDefaultState();
+        if (oreType == OreType.NONE) return REGO_MAP.getOrDefault(geoType, ModBlocks.GEO_BLOCKS.get(geoType).getBaseGeoBlock()).getDefaultState();
+        return ModBlocks.GEO_BLOCKS.get(geoType).getOreVariant(oreType, oreGrade).getDefaultState();
     }
 }

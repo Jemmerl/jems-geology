@@ -19,4 +19,5 @@ public interface IGeoBlock extends IForgeBlock {
 
     // Converts one geoblock to another, preserving as much as possible
     BlockState swapGeoBlock(IGeoType target);
+
 }

@@ -24,37 +24,29 @@ public class BaseGeoRegistry {
 
     public BaseGeoRegistry(IGeoType geoType) {
         this.geoType = geoType;
-
         baseGeoBlock = geoType.getGeoGroup().isRegolith() ?
                 ModBlocks.registerRegolithGeoBlock(geoType) : ModBlocks.registerStoneGeoBlock(geoType);
-
         this.oreRegistry =  fillOreRegistry(geoType);
     }
 
-//            ResourceLocation baseStoneRL;
-//            ResourceLocation cobblestoneRL;
-//            if (geoRegistry instanceof SoftStoneGeoRegistry) {
-//                SoftStoneGeoRegistry softStoneGeoRegistry = (SoftStoneGeoRegistry) geoRegistry;
-//
-//            } else {
-//                continue;
-//            }
-//
-//            if (geoRegistry instanceof HardStoneGeoRegistry) {
-//                HardStoneGeoRegistry hardStoneGeoRegistry = (HardStoneGeoRegistry) geoRegistry;
-//
-//            }
-
+    // TODO at the end of time (development), if base detritus blocks are never used (because sand-detritus with no
+    //  ore is literally sand), then use a SWITCH statement in getBaseStone to remove them and return vanilla blocks.
+    //  until then, its literally 6 more blocks out of like 20000, so who cares.
+    // Currently, it is hard to replace the base block with a vanilla one, as so many things assume
+    // it is always a geoblock. need to add another variable and check
+    // todo CURRENTLY, this is dealt with in GeologyFeature with a mapping
+    @Deprecated
+    public BaseGeoRegistry(IGeoType geoType, RegistryObject<Block> existingBaseBlock) {
+        this.geoType = geoType;
+        baseGeoBlock = existingBaseBlock;
+        this.oreRegistry =  fillOreRegistry(geoType);
+    }
 
     //////////////////////////////
     //          GETTERS         //
     //////////////////////////////
 
     public IGeoType getGeoType() { return geoType; }
-
-    // TODO at the end of time (development), if base detritus blocks are never used (because sand-detritus with no
-    //  ore is literally sand), then use a SWITCH statement in getBaseStone to remove them and return vanilla blocks.
-    //  until then, its literally 6 more blocks out of like 20000, so who cares.
     public Block getBaseGeoBlock() { return baseGeoBlock.get(); }
     public BlockState getBaseState() { return getBaseGeoBlock().getDefaultState(); } // Makes some stuff cleaner :)
 

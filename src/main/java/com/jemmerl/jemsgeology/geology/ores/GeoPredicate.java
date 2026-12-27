@@ -1,5 +1,6 @@
 package com.jemmerl.jemsgeology.geology.ores;
 
+import com.jemmerl.jemsgeology.geology.geotypes.GeoEnum;
 import com.jemmerl.jemsgeology.geology.geotypes.GeoGroup;
 import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
 
@@ -12,6 +13,7 @@ public class GeoPredicate {
     public static final GeoPredicate NONE = new GeoPredicate(false);
     public static final GeoPredicate ALL = new GeoPredicate(true);
     public static final GeoPredicate NOT_DESERT_SAND = new GeoPredicate(EnumSet.of(GeoGroup.DESERT_SAND), Collections.emptySet(), true);
+    public static final GeoPredicate REGOLITH_NOT_DESERT_SAND = new GeoPredicate(EnumSet.of(GeoGroup.REGOLITH), Collections.singleton(GeoEnum.LATERITE), false);
 
     private final boolean inverted;
     private final EnumSet<GeoGroup> validGeoGroups;

@@ -16,6 +16,7 @@ public class GeoLoot {
 
     // Commonly used for stone drops
     public static final GeoLoot BASIC_ROCKS = new GeoLoot(BinomialRange.of(5, 0.65f), false);
+    public static final GeoLoot BASIC_REGOLITH_ROCKS = new GeoLoot(BinomialRange.of(3, 0.65f), false);
 
     // Commonly used for ore drops
     public static final GeoLoot EMPTY = new GeoLoot(ConstantRange.of(0), false);
@@ -32,7 +33,7 @@ public class GeoLoot {
     }
 
     public GeoLoot(IRandomRange itemRange, boolean affectedByFortune) {
-        this(itemRange, affectedByFortune, FortuneFormula.ORE_DROPS, false, ()->Items.AIR);
+        this(itemRange, affectedByFortune, FortuneFormula.UNIFORM, false, ()->Items.AIR);
     }
 
     public GeoLoot(IRandomRange itemRange, boolean affectedByFortune, FortuneFormula bonusFormula) {
@@ -72,6 +73,11 @@ public class GeoLoot {
 
     public IRandomRange getItemRange() {
         return itemRange;
+    }
+
+
+    public static GeoLoot buildStoneOreGeoloot(Supplier<Item> drop){
+      return new GeoLoot(BinomialRange.of(3, 0.65f), false, FortuneFormula.UNIFORM, true, drop);
     }
 
     // ApplyBonus

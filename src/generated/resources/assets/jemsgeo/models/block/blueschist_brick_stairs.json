@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "side": "jemsgeo:block/blueschist_bricks",
-    "bottom": "jemsgeo:block/blueschist_bricks",
-    "top": "jemsgeo:block/blueschist_bricks"
-  }
-}

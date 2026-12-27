@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "jemsgeo:blueschist_cobblestone"
-  },
-  "result": "jemsgeo:blueschist_cobble_slab",
-  "count": 2
-}

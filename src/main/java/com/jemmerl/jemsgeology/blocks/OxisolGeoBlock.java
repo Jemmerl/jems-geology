@@ -8,9 +8,11 @@ import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
 import com.jemmerl.jemsgeology.geology.ores.OreGrade;
 import com.jemmerl.jemsgeology.geology.ores.OreType;
 import net.minecraft.block.BlockState;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Direction;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.IBlockReader;
 import net.minecraft.world.LightType;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.common.util.LazyOptional;
@@ -60,20 +62,24 @@ public class OxisolGeoBlock extends RegolithGeoBlock {
             }
         }
 
-        Optional<IWaterTableCap> optionalWTCap = CapabilityUtils.getWorldWTCap(world);
-        if (optionalWTCap.isPresent()) {
-            IWaterTableCap wtCap = optionalWTCap.get();
-            return (pos.getY() <= wtCap.getWTHeight(pos.getX(), pos.getZ(), world));
-        }
-
-        return false;
+        return isBelowWT(world, pos);
     }
-
 
     private static boolean isWater(BlockState state) {
         return state.getFluidState().isTagged(FluidTags.WATER);
     }
 
+    private static boolean isBelowWT(ServerWorld world, BlockPos pos) {
+        Optional<IWaterTableCap> optionalWTCap = CapabilityUtils.getWorldWTCap(world);
+        if (optionalWTCap.isPresent()) {
+            IWaterTableCap wtCap = optionalWTCap.get();
+            return (pos.getY() <= wtCap.getWTHeight(pos.getX(), pos.getZ(), world));
+        }
+        return false;
+    }
 
-
+//    @Override
+//    public float getPlayerRelativeBlockHardness(BlockState state, PlayerEntity player, IBlockReader worldIn, BlockPos pos) {
+//        return super.getPlayerRelativeBlockHardness(state, player, worldIn, pos) * (isBelowWT(worldIn, pos) ? 1f : 2f);
+//    }
 }

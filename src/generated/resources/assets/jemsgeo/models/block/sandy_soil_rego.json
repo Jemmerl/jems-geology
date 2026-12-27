@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "jemsgeo:block/sandy_soil_rego",
+    "up": "jemsgeo:block/sandy_soil_rego",
+    "down": "jemsgeo:block/sandy_soil_rego",
+    "north": "jemsgeo:block/sandy_soil_rego",
+    "south": "jemsgeo:block/sandy_soil_rego",
+    "east": "jemsgeo:block/sandy_soil_rego",
+    "west": "jemsgeo:block/sandy_soil_rego"
+  }
+}

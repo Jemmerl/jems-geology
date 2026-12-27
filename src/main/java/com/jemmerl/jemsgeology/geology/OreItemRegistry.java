@@ -1,5 +1,6 @@
 package com.jemmerl.jemsgeology.geology;
 
+import com.jemmerl.jemsgeology.geology.ores.OreGrade;
 import com.jemmerl.jemsgeology.geology.ores.OreType;
 import com.jemmerl.jemsgeology.init.ModItems;
 import net.minecraft.item.Item;
@@ -14,9 +15,10 @@ public class OreItemRegistry {
 
     public OreItemRegistry(OreType oreType) {
         this.oreType = oreType;
-        this.oreItem = oreType.getGeoLoot().hasPresetDrop() ? oreType.getGeoLoot().getPresetDrop() : ModItems.registerOreItem(oreType);
-        this.poorOreItem = (oreType.getPoorGeoLoot().hasPresetDrop() || !oreType.hasPoorOre())
-                ? oreType.getPoorGeoLoot().getPresetDrop() : ModItems.registerPoorOreItem(oreType);
+        this.oreItem = oreType.getGeoLoot(OreGrade.NORMAL).hasPresetDrop()
+                ? oreType.getGeoLoot(OreGrade.NORMAL).getPresetDrop() : ModItems.registerOreItem(oreType);
+        this.poorOreItem = (!oreType.hasPoorOre() || oreType.getGeoLoot(OreGrade.POOR).hasPresetDrop())
+                ? oreType.getGeoLoot(OreGrade.POOR).getPresetDrop() : ModItems.registerPoorOreItem(oreType);
     }
 
     public Item getOreItem(boolean poorOre) {

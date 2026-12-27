@@ -35,7 +35,7 @@ public class GeoTypeAPI {
 
     private static boolean registerGeoTypes() {
         registerAll(Arrays.asList(GeoEnum.values()));
-        registerAll(ModGeoTypes.getModOreTypes());
+        registerAll(ModGeoTypes.getModGeoTypes());
         return true;
     }
 

@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "jemsgeo:polished_eclogite_stone"
-  },
-  "result": "jemsgeo:polished_eclogite_slab",
-  "count": 2
-}

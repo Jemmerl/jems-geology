@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "jemsgeo:block/limy_soil_rego",
+    "up": "jemsgeo:block/limy_soil_rego",
+    "down": "jemsgeo:block/limy_soil_rego",
+    "north": "jemsgeo:block/limy_soil_rego",
+    "south": "jemsgeo:block/limy_soil_rego",
+    "east": "jemsgeo:block/limy_soil_rego",
+    "west": "jemsgeo:block/limy_soil_rego"
+  }
+}

@@ -70,7 +70,7 @@ public class ModBlocks {
                 }
                 continue;
             }
-            geoBlocks.put(geoType, new BaseGeoRegistry(geoType));
+            geoBlocks.put(geoType, new BaseGeoRegistry(geoType)); // HardGroup.FRAGILE
         }
         return geoBlocks;
     }
@@ -100,16 +100,14 @@ public class ModBlocks {
 
     // For base stone blocks
     public static <T extends Block>RegistryObject<T> registerStoneGeoBlock(IGeoType geoType) {
-        String blockTypeName = (geoType.getGeoGroup().isRegolith()) ? "_detritus" : "_stone";
-        String name = geoType.getName() + blockTypeName;
+        String name = geoType.getName() + "_stone";
         Supplier<T> blockSupplier = () -> (T) new StoneGeoBlock(getStoneProp(geoType), geoType, OreType.NONE, OreGrade.NONE);
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_BASE_STONE_GROUP);
     }
 
     // For ore-bearing stone blocks
     public static <T extends Block>RegistryObject<T> registerStoneOreBlock(IGeoType geoType, OreType oreType, OreGrade oreGrade) {
-        String blockTypeName = (geoType.getGeoGroup().isRegolith()) ? "_detritus" : "_stone";
-        String name = geoType.getName() + blockTypeName + "/" + oreType.getName() + "/" + oreGrade.getName();
+        String name = geoType.getName() + "_stone/" + oreType.getName() + "/" + oreGrade.getName();
         Supplier<T> blockSupplier = () -> (T) new StoneGeoBlock(getStoneProp(geoType), geoType, oreType, oreGrade);
         return registerBlock(name, blockSupplier, ModItemGroups.JEMSGEO_ORE_BLOCK_GROUP);
     }
@@ -143,14 +141,15 @@ public class ModBlocks {
     // TODO needs to be more dynamic if I ever want GeoTypes to be API'd as well.
     // Build the correct detritus block given its geology type
     private static <T extends Block>Supplier<T> buildRegolithBlock(IGeoType geoType, OreType oreType, OreGrade oreGrade) {
-        if (geoType.equals(ModGeoTypes.DIRT) || geoType.equals(ModGeoTypes.COARSE_DIRT)) {
-            return () -> (T) new BaseGeoBlock(DIRT_PROP, geoType, oreType, oreGrade);
+        if (geoType.equals(ModGeoTypes.LOAM_SOIL) || geoType.equals(ModGeoTypes.COARSE_DIRT) || geoType.equals(ModGeoTypes.LIMY_SOIL)
+                || geoType.equals(ModGeoTypes.CLAYEY_SOIL) || geoType.equals(ModGeoTypes.SANDY_SOIL) || geoType.equals(ModGeoTypes.PEAT)) {
+            return () -> (T) new RegolithGeoBlock(DIRT_PROP, geoType, oreType, oreGrade);
         } else if (geoType.equals(ModGeoTypes.CLAY)) {
-            return () -> (T) new BaseGeoBlock(CLAY_PROP, geoType, oreType, oreGrade);
+            return () -> (T) new RegolithGeoBlock(CLAY_PROP, geoType, oreType, oreGrade);
         } else if (geoType.equals(ModGeoTypes.SAND) || geoType.equals(ModGeoTypes.RED_SAND) || geoType.equals(ModGeoTypes.PINK_SAND) || geoType.equals(ModGeoTypes.BLACK_SAND) || geoType.equals(ModGeoTypes.WHITE_SAND) || geoType.equals(ModGeoTypes.DUNE_SAND) || geoType.equals(ModGeoTypes.GYPSUM_SAND)) {
-            return () -> (T) new FallingBaseGeoBlock(SAND_PROP, geoType, oreType, oreGrade);
+            return () -> (T) new FallingRegolithGeoBlock(SAND_PROP, geoType, oreType, oreGrade);
         } else if (geoType.equals(ModGeoTypes.GRAVEL)) {
-            return () -> (T) new FallingBaseGeoBlock(GRAVEL_PROP, geoType, oreType, oreGrade);
+            return () -> (T) new FallingRegolithGeoBlock(GRAVEL_PROP, geoType, oreType, oreGrade);
         } else if (geoType.equals(GeoEnum.OXISOL)) {
             return () -> (T) new OxisolGeoBlock(GRAVEL_PROP, geoType, oreType, oreGrade);
         }

@@ -18,7 +18,7 @@ public class ModWeatheringFuncts {
         } else if (t <= .5f) {
             return ModGeoTypes.CLAY;
         } else if (t <= .75f) {
-            return ModGeoTypes.DIRT;
+            return ModGeoTypes.LOAM_SOIL;
         } else {
             return ModGeoTypes.COARSE_DIRT; //top
         }

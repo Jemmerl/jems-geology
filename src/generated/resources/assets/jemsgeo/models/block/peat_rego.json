@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "jemsgeo:block/peat_rego",
+    "up": "jemsgeo:block/peat_rego",
+    "down": "jemsgeo:block/peat_rego",
+    "north": "jemsgeo:block/peat_rego",
+    "south": "jemsgeo:block/peat_rego",
+    "east": "jemsgeo:block/peat_rego",
+    "west": "jemsgeo:block/peat_rego"
+  }
+}

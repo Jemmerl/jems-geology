@@ -38,3 +38,10 @@
 	#Debug the boulder feature when placing - Default false
 	debugBoulderFeature = true
 
+["Gameplay Interaction Options"]
+	#Allow shovels and hoes to till some ores out of regolith? - Default true
+	allowOreTilling = true
+	#Tool cooldown time in ticks when tilling ore out of regolith - Default 0 ticks
+	#Range: 0 ~ 100
+	oreTillingCooldown = 20
+

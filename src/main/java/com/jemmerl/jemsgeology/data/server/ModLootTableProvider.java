@@ -65,17 +65,7 @@ public class ModLootTableProvider extends LootTableProvider {
         @Override
         protected void addTables() {
             for (BaseGeoRegistry geoRegistry : ModBlocks.GEO_BLOCKS.values()) {
-
                 registerStoneLootTables(geoRegistry);
-
-//                if (geoRegistry.getGeoType().getGeoGroup().isDetritus()) {
-//                    // Loot Tables for base stone/stone ores
-//                    registerDetritusLootTables(geoRegistry);
-//                } else {
-//                    // Loot Tables for base stone/stone ores
-//
-//                }
-//
 
                 if (geoRegistry instanceof SoftStoneGeoRegistry) {
                     SoftStoneGeoRegistry softStoneGeoRegistry = (SoftStoneGeoRegistry) geoRegistry;
@@ -154,17 +144,26 @@ public class ModLootTableProvider extends LootTableProvider {
         /////////////////////////////////////////////////////////////////////////////////////
 
         private void registerStoneNoOreLoot(BaseGeoRegistry geoRegistry) {
-            LootEntry.Builder<?> rockEntry = buildGeoLootEntry(geoRegistry.getGeoType().getGeoLoot(), geoRegistry.getMainDropItem());
             Block block = geoRegistry.getBaseGeoBlock().getBlock();
+            if (geoRegistry.getGeoType().getGeoGroup().isRegolith()) {
+                registerDropSelfLootTable(block);
+                return;
+            }
+
+            LootEntry.Builder<?> rockEntry = buildGeoLootEntry(geoRegistry.getGeoType().getGeoLoot(), geoRegistry.getMainDropItem());
 
             registerLootTable(block, withExplosionDecay(block, LootTable.builder()
                     .addLootPool(LootPool.builder().addEntry(rockEntry))));
         }
 
         private void registerStoneOreLoot(BaseGeoRegistry geoRegistry, OreType oreType, OreGrade oreGrade) {
-            LootEntry.Builder<?> rockEntry = buildGeoLootEntry(geoRegistry.getGeoType().getGeoLoot(), geoRegistry.getMainDropItem());
-
             Block block = geoRegistry.getOreVariant(oreType, oreGrade);
+            if (geoRegistry.getGeoType().getGeoGroup().isRegolith()) {
+                registerDropSelfLootTable(block);
+                return;
+            }
+
+            LootEntry.Builder<?> rockEntry = buildGeoLootEntry(geoRegistry.getGeoType().getGeoLoot(), geoRegistry.getMainDropItem());
             LootEntry.Builder<?> oreEntry = buildGeoLootEntry(oreType, oreGrade);
 
             registerLootTable(block, withExplosionDecay(block, LootTable.builder()
@@ -200,19 +199,8 @@ public class ModLootTableProvider extends LootTableProvider {
 
         // Build the loot entry component for ore drops
         private LootEntry.Builder<?> buildGeoLootEntry(OreType oreType, OreGrade oreGrade) {
-            Item oreItem;
-            GeoLoot geoLoot;
-            switch (oreGrade) {
-                //case RICH:
-                case POOR:
-                    oreItem = ModItems.ORE_ITEMS.get(oreType).getOreItem(true).asItem();
-                    geoLoot = oreType.getPoorGeoLoot();
-                    break;
-                case NORMAL:
-                default: // NONE should not happen anyway
-                    oreItem = ModItems.ORE_ITEMS.get(oreType).getOreItem(false).asItem();
-                    geoLoot = oreType.getGeoLoot();
-            }
+            Item oreItem = oreType.getOreItem(oreGrade);
+            GeoLoot geoLoot = oreType.getGeoLoot(oreGrade);
             return buildGeoLootEntry(geoLoot, oreItem);
         }
 

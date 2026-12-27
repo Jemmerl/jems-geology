@@ -2,10 +2,15 @@ package com.jemmerl.jemsgeology.init.geology;
 
 import com.jemmerl.jemsgeology.JemsGeology;
 import com.jemmerl.jemsgeology.api.GeoOreAPI;
+import com.jemmerl.jemsgeology.geology.geotypes.GeoEnum;
 import com.jemmerl.jemsgeology.geology.geotypes.GeoGroup;
+import com.jemmerl.jemsgeology.geology.geotypes.IGeoType;
 import com.jemmerl.jemsgeology.geology.ores.GeoPredicate;
 import com.jemmerl.jemsgeology.geology.ores.GeoLoot;
+import com.jemmerl.jemsgeology.geology.ores.OreTill;
 import com.jemmerl.jemsgeology.geology.ores.OreType;
+import com.jemmerl.jemsgeology.init.ModBlocks;
+import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 import net.minecraft.item.Items;
 import net.minecraft.loot.ConstantRange;
 import net.minecraft.loot.RandomValueRange;
@@ -24,18 +29,32 @@ public class ModGeoOres {
     //////////////////////////
 
     // Vanilla
-    public static final OreType LAPIS = registerOreType(new OreType("lapis", JemsGeology.MOD_ID, false, buildLapisOreLoot(), GeoLoot.EMPTY, GeoPredicate.NOT_DESERT_SAND));
-    public static final OreType REDSTONE = registerOreType(new OreType("redstone", JemsGeology.MOD_ID, false, buildRedstoneOreLoot(), GeoLoot.EMPTY, GeoPredicate.NOT_DESERT_SAND));
-    public static final OreType EMERALD = registerOreType(new OreType("emerald", JemsGeology.MOD_ID, false, buildEmeraldOreLoot(), GeoLoot.EMPTY, GeoPredicate.NOT_DESERT_SAND));
-    public static final OreType NATIVE_GOLD = registerOreType(OreType.of("native_gold", JemsGeology.MOD_ID, true, GeoLoot.SINGLE_DROP_NO_FORTUNE, GeoPredicate.NOT_DESERT_SAND));
-    public static final OreType FLINT = registerOreType(OreType.of("flint_nodules", JemsGeology.MOD_ID, false, buildFlintOreLoot(), buildFlintGeoPredicate()));
+    public static final OreType LAPIS = registerOreType(new OreType("lapis", JemsGeology.MOD_ID, false, buildLapisOreLoot(), GeoLoot.EMPTY, GeoPredicate.NOT_DESERT_SAND, OreTill.NOT_POOR));
+    public static final OreType REDSTONE = registerOreType(new OreType("redstone", JemsGeology.MOD_ID, false, buildRedstoneOreLoot(), GeoLoot.EMPTY, GeoPredicate.NOT_DESERT_SAND, OreTill.NEVER));
+    public static final OreType EMERALD = registerOreType(new OreType("emerald", JemsGeology.MOD_ID, false, buildEmeraldOreLoot(), GeoLoot.EMPTY, GeoPredicate.NOT_DESERT_SAND, OreTill.NEVER));
+    public static final OreType NATIVE_GOLD = registerOreType(OreType.of("native_gold", JemsGeology.MOD_ID, true, GeoLoot.SINGLE_DROP_NO_FORTUNE, GeoPredicate.NOT_DESERT_SAND, OreTill.NEVER));
+    public static final OreType FLINT = registerOreType(OreType.of("flint_nodules", JemsGeology.MOD_ID, false, buildFlintOreLoot(), buildFlintGeoPredicate(), OreTill.ALWAYS));
 
     // Vanilla-plus (olivine spawns with diamond; hematite, limonite, magnetite replace iron)
-    public static final OreType DIAMOND = registerOreType(new OreType("diamond", JemsGeology.MOD_ID, true, buildDiamondOreLoot(), GeoLoot.SINGLE_DROP_NO_FORTUNE, GeoPredicate.NOT_DESERT_SAND));
-    public static final OreType OLIVINE = registerOreType(OreType.of("olivine", JemsGeology.MOD_ID, false, GeoLoot.SINGLE_DROP_NO_FORTUNE, GeoPredicate.NOT_DESERT_SAND));
-    public static final OreType HEMATITE = registerOreType(OreType.of("hematite", JemsGeology.MOD_ID, true, GeoLoot.SINGLE_DROP_NO_FORTUNE, GeoPredicate.NOT_DESERT_SAND));
-    public static final OreType LIMONITE = registerOreType(OreType.of("limonite", JemsGeology.MOD_ID, true, GeoLoot.SINGLE_DROP_NO_FORTUNE, GeoPredicate.NOT_DESERT_SAND));
-    public static final OreType MAGNETITE = registerOreType(OreType.of("magnetite", JemsGeology.MOD_ID, true, GeoLoot.SINGLE_DROP_NO_FORTUNE, GeoPredicate.NOT_DESERT_SAND));
+    public static final OreType DIAMOND = registerOreType(new OreType("diamond", JemsGeology.MOD_ID, true, buildDiamondOreLoot(), GeoLoot.SINGLE_DROP_NO_FORTUNE, GeoPredicate.NOT_DESERT_SAND, OreTill.NEVER));
+    public static final OreType OLIVINE = registerOreType(OreType.of("olivine", JemsGeology.MOD_ID, false, GeoLoot.SINGLE_DROP_NO_FORTUNE, GeoPredicate.NOT_DESERT_SAND, OreTill.NOT_POOR));
+    public static final OreType HEMATITE = registerOreType(OreType.of("hematite", JemsGeology.MOD_ID, true, GeoLoot.SINGLE_DROP_NO_FORTUNE, GeoPredicate.NOT_DESERT_SAND, OreTill.NOT_POOR));
+    public static final OreType LIMONITE = registerOreType(OreType.of("limonite", JemsGeology.MOD_ID, true, GeoLoot.SINGLE_DROP_NO_FORTUNE, GeoPredicate.NOT_DESERT_SAND, OreTill.NOT_POOR));
+    public static final OreType MAGNETITE = registerOreType(OreType.of("magnetite", JemsGeology.MOD_ID, true, GeoLoot.SINGLE_DROP_NO_FORTUNE, GeoPredicate.NOT_DESERT_SAND, OreTill.NOT_POOR));
+
+    // MUST BE STATICALLY CREATED HERE. CAN ONLY REFERENCE A MOD'S OWN ADDED STONES.
+    // DO NOT USE GLOBAL API GEOTYPE REGISTRIES IF BEING DYNAMICALLY CREATED. THANK YOU.
+    // Stone-regolith
+    static {
+        for (IGeoType geoType : getModGeoTypes()) {
+            if (geoType.getGeoGroup().isRegolith()) continue;
+
+            registerOreType(OreType.of(geoType.getName(), JemsGeology.MOD_ID, false,
+                    GeoLoot.buildStoneOreGeoloot(() -> ModBlocks.GEO_BLOCKS.get(geoType).getMainDropItem()),
+                    GeoPredicate.REGOLITH_NOT_DESERT_SAND, OreTill.NOT_POOR));
+        }
+    }
+
 
     // Modded-based
 //    public static final OreType APATITE = registerOreType(new OreType("apatite", JemsGeology.MOD_ID, false, SINGLE_DROP_NO_FORTUNE, SINGLE_DROP_NO_FORTUNE))));
@@ -122,6 +141,13 @@ public class ModGeoOres {
     //////////////////////////////////////
     //          REGISTRY METHODS        //
     //////////////////////////////////////
+
+    // ONLY GETS STONES FOR THIS SPECIFIC MOD, IT IS NOT A LIST OF *ALL* REGISTERED STONES
+    private static ReferenceOpenHashSet<IGeoType> getModGeoTypes() {
+        ReferenceOpenHashSet<IGeoType> allModGeoTypes = new ReferenceOpenHashSet<>(GeoEnum.getNonEmpty());
+        allModGeoTypes.addAll(ModGeoTypes.getModGeoTypes());
+        return allModGeoTypes;
+    }
 
     private static OreType registerOreType(OreType oreType) {
         REGISTERED.add(oreType);
